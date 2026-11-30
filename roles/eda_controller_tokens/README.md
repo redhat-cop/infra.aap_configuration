@@ -57,7 +57,7 @@ This also speeds up the overall role.
 |:---:|:---:|:---:|:---:|:---:|
 |`name`|""|yes|str|User Token name. Must be lower case containing only alphanumeric characters and underscores.|
 |`description`|""|no|str|Description to use for the Project.|
-|`token`|""|yes|str|The value of the token to associate with the user. Required when state is present.|
+|`token`|""|when `present`|str|The value of the token to associate with the user.|
 |`state`|`present`|no|str|Desired state of the token.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
 
