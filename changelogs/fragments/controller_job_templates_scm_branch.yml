@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - controller_job_templates - Preserve an explicitly empty ``scm_branch`` instead of dropping it via ``default(..., true)``, so setting it to an empty string falls back to the project default branch and omitted keys leave the existing branch unchanged, matching the controller_projects role and the documented behavior (https://github.com/redhat-cop/infra.aap_configuration/issues/1505).
+...
