@@ -1,0 +1,9 @@
+---
+bugfixes:
+  - eda_credential_types - Apply the controller credential types workaround to ``injectors`` so ``{  {`` and ``{  %`` sequences are converted to ``{{`` and ``{%`` instead of being rejected as malformed Jinja templates (https://github.com/redhat-cop/infra.aap_configuration/issues/1506).
+  - eda_controller_tokens - Forward the ``state`` of each token to the module so tokens can be deleted, and resolve the operation translation from the loop item state instead of referencing the task's own async register variable, which is undefined at evaluation time (https://github.com/redhat-cop/infra.aap_configuration/issues/1510).
+minor_changes:
+  - eda_decision_environments - Forward the ``pull_policy`` option to the module, allowing always, missing, or never (https://github.com/redhat-cop/infra.aap_configuration/issues/1508).
+  - eda_projects - Forward the ``update_revision_on_launch`` and ``scm_update_cache_timeout`` options to the module, and accept ``scm_credential`` as an alias for ``credential`` (https://github.com/redhat-cop/infra.aap_configuration/issues/1507).
+  - eda roles - Rename the misleading ``Add ...`` task names to ``Managing ...`` in ``eda_controller_tokens``, ``eda_credential_input_sources``, ``eda_credential_types``, ``eda_credentials``, ``eda_decision_environments``, ``eda_event_streams``, ``eda_projects``, ``eda_rulebook_activations``, and ``eda_users`` since the roles also update and delete objects (https://github.com/redhat-cop/infra.aap_configuration/issues/1510).
+...

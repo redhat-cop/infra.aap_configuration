@@ -60,6 +60,7 @@ This also speeds up the overall role.
 |`image_url`|""|yes|str|A URL to a a container image to use for the decision environment.|
 |`credential`|""|no|str|The credential used to access the container registry holding the image.|
 |`organization`|""|no|str|Organization this decision environment belongs to.|
+|`pull_policy`|""|no|str|Image pull policy for the decision environment container. One of always, missing, or never.|
 |`state`|`present`|no|str|Desired state of the decision environment.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
 

@@ -5,13 +5,13 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ eda_configuration_credential_types_secure_logging }}"
   block:
-    - name: Add EDA Controller credential
+    - name: Managing EDA Controller Credential Types
       ansible.eda.credential_type:
         name: "{{ __credential_type_item.name }}"
         new_name: "{{ __credential_type_item.new_name | default(omit) }}"
         description: "{{ __credential_type_item.description | default(omit) }}"
         inputs: "{{ __credential_type_item.inputs | default(omit) }}"
-        injectors: "{{ __credential_type_item.injectors | default(omit) }}"
+        injectors: "{{ __credential_type_item.injectors | regex_replace('{  {', '{_~~remove~~_{') | regex_replace('{  %', '{_~~remove~~_%') | regex_replace('_~~remove~~_', '') if (__credential_type_item.injectors is defined and __credential_type_item.injectors) else omit }}"
         state: "{{ __credential_type_item.state | default(platform_state | default('present')) }}"
         controller_host: "{{ aap_hostname | default(omit, true) }}"
         controller_username: "{{ aap_username | default(omit, true) }}"
@@ -22,7 +22,7 @@
       loop: "{{ eda_credential_types }}"
       loop_control:
         loop_var: __credential_type_item
-        label: "{{ __operation.verb }} the credential {{ __credential_type_item.name }} to EDA"
+        label: "{{ __operation.verb }} the credential type {{ __credential_type_item.name }} to EDA"
         pause: "{{ eda_configuration_credential_types_loop_delay }}"
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
