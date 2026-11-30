@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ hub_configuration_user_secure_logging }}"
   block:
-    - name: Add Automation Hub User
+    - name: Managing Automation Hub User
       ansible.hub.ah_user:
         username: "{{ __hub_user_item.username | default(omit) }}"
         # new_name:         "{{ __user.new_name | default(omit) }}"  <-- Needs adding once new_name option added to module

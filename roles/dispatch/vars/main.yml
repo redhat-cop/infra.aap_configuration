@@ -26,6 +26,7 @@ aap_configuration_all_vars:
   - hub_collections
   - hub_collection_list
   - hub_custom_collections
+  - hub_team_roles
   - controller_settings
   - controller_instances
   - controller_labels

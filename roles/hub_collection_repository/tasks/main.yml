@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ hub_configuration_collection_repository_secure_logging }}"
   block:
-    - name: Add Automation Hub Collection Remote repository
+    - name: Managing Automation Hub Collection Repository
       ansible.hub.collection_repository:
         name: "{{ __hub_collection_repository_item.name }}"
         description: "{{ __hub_collection_repository_item.description | default(omit) }}"

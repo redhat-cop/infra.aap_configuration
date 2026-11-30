@@ -57,14 +57,14 @@ This also speeds up the overall role.
 |Variable Name|Default Value|Required|Type|Description|
 |:---:|:---:|:---:|:---:|:---:|
 |`name`|""|yes|str|Namespace name. Must be lower case containing only alphanumeric characters and underscores.|
-|`new_name`|""|yes|str|Setting this option will change the existing name (looked up via the name field.)|
-|`description`|""|yes|str|Description to use for the Namespace.|
-|`company`|""|no|str|Namespace owner company name.|
-|`email`|"password"|yes|str|Namespace contact email.|
-|`avatar_url`|"public"|yes|str|Namespace logo URL.|
-|`resources`|""|no|str|Namespace resource page in Markdown format.|
-|`links`|[]|no|list|A list of dictionaries of Name and url values for links related the Namespace. See below for details.|
-|`groups`|[]|yes|list|A list of dictionaries of the Names of groups that own the Namespace.|
+|`new_name`|""|yes|str|Setting this option will change the existing name (looked up via the name field.) Omitting this key leaves the existing name unchanged.|
+|`description`|""|yes|str|Description to use for the Namespace. Omitting this key leaves the existing description unchanged. Set to `''` to clear.|
+|`company`|""|no|str|Namespace owner company name. Omitting this key leaves the existing company unchanged. Set to `''` to clear.|
+|`email`|"password"|yes|str|Namespace contact email. Omitting this key leaves the existing email unchanged.|
+|`avatar_url`|"public"|yes|str|Namespace logo URL. Omitting this key leaves the existing avatar URL unchanged. Set to `''` to clear.|
+|`resources`|""|no|str|Namespace resource page in Markdown format. Omitting this key leaves the existing resources unchanged. Set to `''` to clear.|
+|`links`|[]|no|list|A list of dictionaries of Name and url values for links related the Namespace. See below for details. Omitting this key leaves the existing links unchanged. Set to `[]` to remove all links.|
+|`groups`|[]|yes|list|A list of dictionaries of the Names of groups that own the Namespace. Omitting this key leaves the existing groups unchanged. Set to `[]` to remove all groups.|
 |`state`|`present`|no|str|Desired state of the namespace.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
 
