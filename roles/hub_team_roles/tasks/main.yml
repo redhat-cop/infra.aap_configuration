@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ hub_configuration_team_roles_secure_logging }}"
   block:
-    - name: Add Roles to Teams in Automation Hubs
+    - name: Managing Automation Hub Team Roles
       ansible.hub.team_roles:
         team: "{{ __hub_team_roles_item.team }}"
         organization: "{{ __hub_team_roles_item.organization | default(omit) }}"
@@ -36,7 +36,7 @@
         error_flag: true
       when: ansible_check_mode and __team_roles_job_async.failed is defined and __team_roles_job_async.failed
 
-    - name: Add Roles to Teams | Wait for finish the team role assignment
+    - name: Managing Automation Hub Team Roles | Wait for finish the team role assignment
       when:
         - not ansible_check_mode
         - __team_roles_job_async_result_item.ansible_job_id is defined

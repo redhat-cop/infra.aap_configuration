@@ -24,7 +24,7 @@
         - __ra_stop_item.force_restart | default(false) | bool
         - (__ra_stop_item.state | default(platform_state | default('present'))) not in ['absent']
 
-    - name: Add EDA Controller rulebook activation
+    - name: Managing EDA Controller Rulebook Activations
       ansible.eda.rulebook_activation:
         name: "{{ __ra_item.name }}"
         new_name: "{{ __ra_item.new_name | default(omit) }}"

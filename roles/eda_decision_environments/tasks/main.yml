@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ eda_configuration_decision_environments_secure_logging }}"
   block:
-    - name: Add EDA Controller decision environment
+    - name: Managing EDA Controller Decision Environments
       ansible.eda.decision_environment:
         name: "{{ __de_item.name }}"
         new_name: "{{ __de_item.new_name | default(omit) }}"
@@ -13,6 +13,7 @@
         image_url: "{{ __de_item.image_url | default(omit) }}"
         credential: "{{ __de_item.credential | default(omit) }}"
         organization_name: "{{ __de_item.organization | default(omit) }}"
+        pull_policy: "{{ __de_item.pull_policy | default(omit) }}"
         state: "{{ __de_item.state | default(platform_state | default('present')) }}"
         controller_host: "{{ aap_hostname | default(omit, true) }}"
         controller_username: "{{ aap_username | default(omit, true) }}"

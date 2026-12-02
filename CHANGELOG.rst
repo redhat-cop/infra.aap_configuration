@@ -4,6 +4,25 @@ infra.aap\_configuration Release Notes
 
 .. contents:: Topics
 
+v4.12.0
+=======
+
+Minor Changes
+-------------
+
+- Allow maintainers to configure trusted GitHub accounts for automatic CI approval on pull requests from their own forks.
+- Start CI automatically when the pull request author and event sender are trusted and the branch is in the same repository or the author's own fork.
+
+Bugfixes
+--------
+
+- Add and use dedicated loop delay settings in EDA roles, separate from async retry delays.
+- Correct misnamed role overrides, misleading defaults, and unsupported settings in role documentation and argument specifications.
+- Correct the documented loop delay variable for the Hub EE registry sync role.
+- Honor role-specific async delay and retry settings when collecting controller role definitions, gateway role definitions, and gateway team role assignments.
+- Honor the documented Hub group and Gateway HTTP port inputs while retaining their previous input names as fallbacks.
+- hub_publish - Run the collection version lookup in check mode too. With ``hub_skip_existing_collections`` enabled (the default), check mode failed with ``object of type 'dict' has no attribute 'status'`` because the skipped ``uri`` task has no ``status`` (https://github.com/redhat-cop/infra.aap_configuration/issues/1494).
+
 v4.11.1
 =======
 

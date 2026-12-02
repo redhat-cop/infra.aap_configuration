@@ -343,6 +343,8 @@ plugins:
   callback: {}
   cliconf: {}
   connection: {}
+  eda_event_filter: {}
+  eda_event_source: {}
   filter: {}
   httpapi: {}
   inventory: {}
@@ -353,4 +355,4 @@ plugins:
   strategy: {}
   test: {}
   vars: {}
-version: 4.11.1
+version: 4.12.0

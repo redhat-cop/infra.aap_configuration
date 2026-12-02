@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ eda_configuration_credentials_secure_logging }}"
   block:
-    - name: Add EDA Controller credential
+    - name: Managing EDA Controller Credentials
       ansible.eda.credential:
         name: "{{ __credential_item.name }}"
         new_name: "{{ __credential_item.new_name | default(omit) }}"

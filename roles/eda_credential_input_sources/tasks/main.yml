@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ eda_configuration_credential_input_sources_secure_logging }}"
   block:
-    - name: Add EDA Controller credential input source
+    - name: Managing EDA Controller Credential Input Sources
       ansible.eda.credential_input_source:
         target_credential: "{{ __credential_input_source_item.target_credential | mandatory }}"
         input_field_name: "{{ __credential_input_source_item.input_field_name | mandatory }}"
