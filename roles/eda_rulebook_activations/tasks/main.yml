@@ -57,6 +57,8 @@
         log_level: "{{ __ra_item.log_level | default(omit) }}"
         enable_persistence: "{{ __ra_item.enable_persistence | default(omit) }}"
         rule_engine_credential_id: "{{ __ra_item.rule_engine_credential_id | default(omit) }}"
+        restart_on_change: "{{ __ra_item.restart_on_change | default(eda_configuration_rulebook_activations_restart_on_change) }}"
+        wait: "{{ __ra_item.wait | default(omit) }}"
         state: "{{ __ra_item.state | default(platform_state | default('present')) }}"
         controller_host: "{{ aap_hostname | default(omit, true) }}"
         controller_username: "{{ aap_username | default(omit, true) }}"

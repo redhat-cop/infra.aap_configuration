@@ -48,6 +48,14 @@ This also speeds up the overall role.
 |`eda_configuration_rulebook_activations_loop_delay`|`aap_configuration_loop_delay`|no|This variable sets the pause between each item in the loop for the role.|
 |`aap_configuration_async_dir`|`null`|no|Sets the directory to write the results file for async tasks. The default value is set to `null` which uses the Ansible Default of `/root/.ansible_async/`.|
 
+### Restart Variables
+
+The following variable sets the default for the `restart_on_change` option of each rulebook activation. See [Updating running rulebook activations](#updating-running-rulebook-activations).
+
+|Variable Name|Default Value|Required|Description|
+|:---:|:---:|:---:|:---:|
+|`eda_configuration_rulebook_activations_restart_on_change`|`false`|no|When `true`, a running rulebook activation whose definition differs is restarted to apply it. An activation whose definition is unchanged is not restarted. Can be overridden per activation with `restart_on_change`.|
+
 ### Troubleshooting missing rulebooks after project sync
 
 If activation fails because EDA cannot find the rulebook file, check that the referenced project has finished syncing and that the file exists on the configured branch. When managing multiple activations, try setting `eda_configuration_rulebook_activations_loop_delay` to a few seconds to give the sync more time before later activations are launched. If you sync multiple projects in the same run, `eda_configuration_projects_loop_delay` can also help by spacing out the project requests.
@@ -58,7 +66,7 @@ These settings pause between items. If the first or only activation fails while 
 
 ### ⚠️ WARNING
 
-**The `force_restart` option stops a running rulebook activation before applying configuration changes and starts it again afterward when the desired state is `present` or `enabled`. This causes a service outage and may result in missed events and alerts during the restart window. Only use `force_restart` when you understand and accept this impact.**
+**The `restart_on_change` and `force_restart` options restart a running rulebook activation. The activation does not receive events while it restarts, so events and alerts can be missed. `restart_on_change` restarts an activation only when its definition changes; `force_restart` restarts it on every run. Only use these options when you understand and accept this impact.**
 
 ### Rulebook activation Variables
 
@@ -85,7 +93,21 @@ These settings pause between items. If the first or only activation fails while 
 |`log_level`|""|no|str|Allow setting the desired log level. Choices: ["debug", "info", "error"].|
 |`enable_persistence`|`false`|no|bool|Enable event persistence for this activation.|
 |`rule_engine_credential_id`|""|no|int|The ID of the Event-Driven Ansible Rule Engine Credential.|
-|`force_restart`|`false`|no|bool|Stop the rulebook activation, apply the definition, and start it again when the desired state is `present` or `enabled`, on every run, even when nothing changed. An activation that does not exist yet is created. See the warning above.|
+|`restart_on_change`|`eda_configuration_rulebook_activations_restart_on_change`|no|bool|When the activation is running and its definition differs, stop it, apply the definition and start it again. An activation whose definition is unchanged is not restarted. Ignored with `state: disabled`. See the warning above.|
+|`force_restart`|`false`|no|bool|Stop the rulebook activation, apply the definition, and start it again when the desired state is `present` or `enabled`, on every run, even when nothing changed. Takes precedence over `restart_on_change`. An activation that does not exist yet is created. See the warning above.|
+|`wait`|`true`|no|bool|Wait for a disabled activation to finish stopping or starting before enabling or updating it.|
+
+### Updating running rulebook activations
+
+The EDA API only accepts changes to a disabled rulebook activation, and the role does not restart a running activation unless you ask it to. For an existing activation, depending on `state`:
+
+|Desired `state`|Activation is disabled|Activation is running, definition unchanged|Activation is running, definition differs|
+|:---|:---|:---|:---|
+|`present` or `enabled`|The definition is applied and the activation is started|Nothing changes|Default: `present` fails, `enabled` leaves the activation unchanged with a warning. With `restart_on_change: true`: restarted once with the new definition|
+|`disabled`|The definition is applied; the activation stays disabled|The activation is disabled|The activation is disabled and the definition is applied|
+|`absent`|Deleted|Deleted|Deleted|
+
+With `force_restart: true`, a running activation is restarted on every run, whether or not its definition differs.
 
 ### Standard rulebook activation Data Structure
 
@@ -112,6 +134,14 @@ eda_rulebook_activations:
       repo_url: https://github.com/ansible/ansible-rulebook.git
     enabled: false
     state: present
+  - name: Alert Router
+    description: Routes alerts to the right job templates
+    project: EDA_example
+    rulebook: alert-routing-rules.yml
+    decision_environment: Hub Default Decision Environment
+    organization: Default
+    restart_on_change: true
+    state: enabled
   - name: Github Hook
     new_name: Github Hook Renamed
     description: Hook to listen for changes in GitHub
