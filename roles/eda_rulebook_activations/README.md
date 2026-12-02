@@ -85,7 +85,7 @@ These settings pause between items. If the first or only activation fails while 
 |`log_level`|""|no|str|Allow setting the desired log level. Choices: ["debug", "info", "error"].|
 |`enable_persistence`|`false`|no|bool|Enable event persistence for this activation.|
 |`rule_engine_credential_id`|""|no|int|The ID of the Event-Driven Ansible Rule Engine Credential.|
-|`force_restart`|`false`|no|bool|Stop the rulebook activation before applying changes and start it again afterward when the desired state is `enabled`, or `present` with `enabled` not set to `false`. Required when updating a running activation that cannot be modified in place. Only use on existing activations. See the warning above.|
+|`force_restart`|`false`|no|bool|Stop the rulebook activation, apply the definition, and start it again when the desired state is `present` or `enabled`, on every run, even when nothing changed. An activation that does not exist yet is created. See the warning above.|
 
 ### Standard rulebook activation Data Structure
 

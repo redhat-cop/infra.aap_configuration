@@ -65,6 +65,7 @@ mock_modules:
   - ansible.eda.event_stream
   - ansible.eda.project
   - ansible.eda.rulebook_activation
+  - ansible.eda.rulebook_activation_info
   - ansible.eda.user
   - ansible.platform.application
   - ansible.platform.authenticator_map
