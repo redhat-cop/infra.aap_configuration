@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ hub_configuration_ee_repository_secure_logging }}"
   block:
-    - name: Add Automation Hub EE repository
+    - name: Managing Automation Hub EE Repository
       ansible.hub.ah_ee_repository:
         name: "{{ __hub_ee_repository_sync_item.name }}"
         description: "{{ __hub_ee_repository_sync_item.description | default(omit) }}"

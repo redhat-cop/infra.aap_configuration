@@ -5,17 +5,17 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ hub_configuration_namespace_secure_logging }}"
   block:
-    - name: Add Automation Hub Namespace
+    - name: Managing Automation Hub Namespace
       ansible.hub.ah_namespace:
         name: "{{ __hub_namespace_item.name }}"
-        new_name: "{{ __hub_namespace_item.new_name | default('') }}"
-        description: "{{ __hub_namespace_item.description | default('') }}"
-        company: "{{ __hub_namespace_item.company | default('') }}"
+        new_name: "{{ __hub_namespace_item.new_name | default(omit) }}"
+        description: "{{ __hub_namespace_item.description | default(omit) }}"
+        company: "{{ __hub_namespace_item.company | default(omit) }}"
         email: "{{ __hub_namespace_item.email | default(omit) }}"
-        avatar_url: "{{ __hub_namespace_item.avatar_url | default('') }}"
-        resources: "{{ __hub_namespace_item.resources | default('') }}"
-        links: "{{ __hub_namespace_item.links | default([]) }}"
-        groups: "{{ __hub_namespace_item.groups | default([]) }}"
+        avatar_url: "{{ __hub_namespace_item.avatar_url | default(omit) }}"
+        resources: "{{ __hub_namespace_item.resources | default(omit) }}"
+        links: "{{ __hub_namespace_item.links | default(omit) }}"
+        groups: "{{ __hub_namespace_item.groups | default(omit) }}"
         state: "{{ __hub_namespace_item.state | default(hub_state | default(ah_state | default('present'))) }}"
         ah_host: "{{ aap_hostname | default(omit) }}"
         ah_username: "{{ aap_username | default(omit) }}"

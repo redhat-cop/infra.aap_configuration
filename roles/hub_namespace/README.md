@@ -57,14 +57,14 @@ This also speeds up the overall role.
 |Variable Name|Default Value|Required|Type|Description|
 |:---:|:---:|:---:|:---:|:---:|
 |`name`|""|yes|str|Namespace name. Must be lower case containing only alphanumeric characters and underscores.|
-|`new_name`|""|yes|str|Setting this option will change the existing name (looked up via the name field.)|
-|`description`|""|yes|str|Description to use for the Namespace.|
-|`company`|""|no|str|Namespace owner company name.|
-|`email`|"password"|yes|str|Namespace contact email.|
-|`avatar_url`|"public"|yes|str|Namespace logo URL.|
-|`resources`|""|no|str|Namespace resource page in Markdown format.|
-|`links`|[]|no|list|A list of dictionaries of Name and url values for links related the Namespace. See below for details.|
-|`groups`|[]|yes|list|A list of dictionaries of the Names of groups that own the Namespace.|
+|`new_name`|—|no|str|New namespace name. The role looks up the namespace by `name`.|
+|`description`|—|no|str|Namespace description. Omitting this key leaves it unchanged. Set to `''` to clear.|
+|`company`|—|no|str|Namespace owner company name. Omitting this key leaves it unchanged. Set to `''` to clear.|
+|`email`|—|no|str|Namespace contact email. Omitting this key leaves it unchanged.|
+|`avatar_url`|—|no|str|Namespace logo URL. Omitting this key leaves it unchanged. Set to `''` to clear.|
+|`resources`|—|no|str|Namespace resource page in Markdown format. Omitting this key leaves it unchanged. Set to `''` to clear.|
+|`links`|—|no|list|List of link dictionaries. Omitting this key leaves existing links unchanged. Set to `[]` to remove all links.|
+|`groups`|`[]`|no|list|Names of groups that own the namespace. Set to `[]` to remove all groups. The `ansible.hub.ah_namespace` module in `ansible.hub` 1.1.2 also treats omission as `[]`. Specify the owner groups explicitly to retain them with that version.|
 |`state`|`present`|no|str|Desired state of the namespace.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
 
@@ -73,7 +73,7 @@ This also speeds up the overall role.
 |Variable Name|Default Value|Required|Type|Description|
 |:---:|:---:|:---:|:---:|:---:|
 |`name`|""|yes|str|Link Text.|
-|`description`|""|yes|str|Link URL.|
+|`url`|""|yes|str|Link URL.|
 
 ### Standard Project Data Structure
 

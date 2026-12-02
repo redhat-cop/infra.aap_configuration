@@ -29,7 +29,7 @@
       register: __ee_registry_syncs_job_async
       changed_when: (__ee_registry_syncs_job_async.changed if ansible_check_mode else false)
       vars:
-        __operation: "{{ operation_translate[__ee_registry_syncs_job_async.state | default(platform_state) | default('present')] }}"
+        __operation: "{{ operation_translate[__hub_ee_registry_sync_item.state | default(platform_state) | default('present')] }}"
 
     - name: Flag for errors (check mode only)
       ansible.builtin.set_fact:
