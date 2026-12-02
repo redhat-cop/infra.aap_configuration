@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ eda_configuration_event_streams_secure_logging }}"
   block:
-    - name: Add EDA Controller Event Stream
+    - name: Managing EDA Controller Event Streams
       ansible.eda.event_stream:
         name: "{{ __event_stream_item.name }}"
         new_name: "{{ __event_stream_item.new_name | default(omit) }}"

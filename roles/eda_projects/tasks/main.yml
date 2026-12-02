@@ -5,16 +5,18 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ eda_configuration_projects_secure_logging }}"
   block:
-    - name: Add EDA Controller project
+    - name: Managing EDA Controller Projects
       ansible.eda.project:
         name: "{{ __project_item.name }}"
         new_name: "{{ __project_item.new_name | default(omit) }}"
         description: "{{ __project_item.description | default(omit) }}"
         url: "{{ __project_item.url | default(__project_item.scm_url | default(omit)) }}"
         scm_branch: "{{ __project_item.scm_branch | default(omit) }}"
-        credential: "{{ __project_item.credential | default(omit) }}"
+        credential: "{{ __project_item.credential | default(__project_item.scm_credential | default(omit)) }}"
         organization_name: "{{ __project_item.organization | default(omit) }}"
         proxy: "{{ __project_item.proxy | default(omit) }}"
+        update_revision_on_launch: "{{ __project_item.update_revision_on_launch | default(omit) }}"
+        scm_update_cache_timeout: "{{ __project_item.scm_update_cache_timeout | default(omit) }}"
         sync: "{{ __project_item.sync | default('false') }}"
         state: "{{ __project_item.state | default(platform_state | default('present')) }}"
         controller_host: "{{ aap_hostname | default(omit, true) }}"

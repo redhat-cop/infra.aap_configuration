@@ -5,11 +5,12 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ eda_configuration_users_token_secure_logging }}"
   block:
-    - name: Add EDA Controller token
+    - name: Managing EDA Controller Tokens
       ansible.eda.controller_token:
         name: "{{ __token_item.name }}"
         description: "{{ __token_item.description | default(omit) }}"
         token: "{{ __token_item.token | default(omit) }}"
+        state: "{{ __token_item.state | default(platform_state | default('present')) }}"
         controller_host: "{{ aap_hostname | default(omit, true) }}"
         controller_username: "{{ aap_username | default(omit, true) }}"
         controller_password: "{{ aap_password | default(omit, true) }}"
@@ -26,7 +27,7 @@
       register: __controller_tokens_job_async
       changed_when: (__controller_tokens_job_async.changed if ansible_check_mode else false)
       vars:
-        __operation: "{{ operation_translate[__controller_tokens_job_async.state | default(platform_state) | default('present')] }}"
+        __operation: "{{ operation_translate[__token_item.state | default(platform_state) | default('present')] }}"
 
     - name: Flag for errors (check mode only)
       ansible.builtin.set_fact:
