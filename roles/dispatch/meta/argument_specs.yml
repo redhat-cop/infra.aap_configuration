@@ -107,7 +107,7 @@ argument_specs:
               - repos
               - hub_ee_repositories
           - role: hub_ee_repository_sync
-            var: hub_ee_repository_sync
+            var: hub_ee_repositories
             tags:
               - reposync
               - hub_ee_repository_sync
