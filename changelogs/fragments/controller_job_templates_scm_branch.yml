@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - controller_job_templates - Pass an explicitly empty ``scm_branch`` to clear the branch override and use the project default. An omitted or null value continues to follow ``controller_configuration_job_templates_enforce_defaults`` (https://github.com/redhat-cop/infra.aap_configuration/issues/1505).
+...
