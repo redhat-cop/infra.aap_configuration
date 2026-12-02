@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ hub_configuration_role_secure_logging }}"
   block:
-    - name: Add Automation Hub role
+    - name: Managing Automation Hub Role
       ansible.hub.ah_role:
         name: "{{ __hub_role_item.name }}"
         description: "{{ __hub_role_item.description | default(omit) }}"

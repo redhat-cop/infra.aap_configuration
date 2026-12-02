@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ hub_configuration_ee_image_secure_logging }}"
   block:
-    - name: Add Automation Hub EE Image
+    - name: Managing Automation Hub EE Image
       ansible.hub.ah_ee_image:
         name: "{{ __ee_image_item.name }}"
         # new_name:         "{{ __ee_image_item.new_name | default(omit) }}"  <-- Needs adding once new_name option added to module

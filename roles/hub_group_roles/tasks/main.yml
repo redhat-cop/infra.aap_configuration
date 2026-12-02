@@ -5,7 +5,7 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ hub_configuration_group_roles_secure_logging }}"
   block:
-    - name: Add Roles to Groups in Automation Hubs
+    - name: Managing Automation Hub Group Roles
       ansible.hub.group_roles:
         groups: "{{ __hub_group_roles_item.groups | default(omit) }}"
         role_list: "{{ __hub_group_roles_item.role_list | default(omit) }}"
@@ -33,7 +33,7 @@
         error_flag: true
       when: ansible_check_mode and __group_roles_job_async.failed is defined and __group_roles_job_async.failed
 
-    - name: Add Roles to Groups | Wait for finish the group creation
+    - name: Managing Automation Hub Group Roles | Wait for finish the group role assignment
       when:
         - not ansible_check_mode
         - __group_roles_job_async_result_item.ansible_job_id is defined
