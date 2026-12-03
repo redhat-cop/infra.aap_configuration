@@ -5,6 +5,17 @@
     ansible_async_dir: "{{ aap_configuration_async_dir }}"
   no_log: "{{ eda_configuration_rulebook_activations_secure_logging }}"
   block:
+    - name: Get existing EDA Controller rulebook activations for forced restart
+      ansible.eda.rulebook_activation_info:
+        controller_host: "{{ aap_hostname | default(omit, true) }}"
+        controller_username: "{{ aap_username | default(omit, true) }}"
+        controller_password: "{{ aap_password | default(omit, true) }}"
+        controller_token: "{{ aap_token | default(omit, true) }}"
+        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+      register: __ra_existing
+      when: eda_rulebook_activations | map(attribute='force_restart', default=false) | map('bool') | select | list | length > 0
+
     - name: Stop EDA Controller rulebook activation for forced restart
       ansible.eda.rulebook_activation:
         name: "{{ __ra_stop_item.name }}"
@@ -23,6 +34,7 @@
       when:
         - __ra_stop_item.force_restart | default(false) | bool
         - (__ra_stop_item.state | default(platform_state | default('present'))) not in ['absent']
+        - __ra_stop_item.name in (__ra_existing.activations | default([]) | map(attribute='name'))
 
     - name: Managing EDA Controller Rulebook Activations
       ansible.eda.rulebook_activation:
@@ -45,6 +57,8 @@
         log_level: "{{ __ra_item.log_level | default(omit) }}"
         enable_persistence: "{{ __ra_item.enable_persistence | default(omit) }}"
         rule_engine_credential_id: "{{ __ra_item.rule_engine_credential_id | default(omit) }}"
+        restart_on_change: "{{ __ra_item.restart_on_change | default(eda_configuration_rulebook_activations_restart_on_change) }}"
+        wait: "{{ __ra_item.wait | default(omit) }}"
         state: "{{ __ra_item.state | default(platform_state | default('present')) }}"
         controller_host: "{{ aap_hostname | default(omit, true) }}"
         controller_username: "{{ aap_username | default(omit, true) }}"
@@ -89,27 +103,6 @@
         cas_error_list_var_name: "eda_rulebook_activations_errors"
         __operation: "{{ operation_translate[__rulebook_activations_job_async_result_item.__ra_item.state | default(platform_state) | default('present')] }}"
         cas_object_label: "{{ __operation.verb }} rulebook activation {{ __rulebook_activations_job_async_result_item.__ra_item.name }} | Wait for finish the rulebook activation {{ __operation.action }}"
-
-    - name: Start EDA Controller rulebook activation after forced restart
-      ansible.eda.rulebook_activation:
-        name: "{{ __ra_start_item.name }}"
-        organization: "{{ __ra_start_item.organization | default(omit) }}"
-        state: enabled
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
-      loop: "{{ eda_rulebook_activations }}"
-      loop_control:
-        loop_var: __ra_start_item
-        label: "Start rulebook activation {{ __ra_start_item.name }} after forced restart"
-      when:
-        - __ra_start_item.force_restart | default(false) | bool
-        - (__ra_start_item.state | default(platform_state | default('present'))) == 'enabled' or
-          ((__ra_start_item.state | default(platform_state | default('present'))) == 'present' and
-          (__ra_start_item.enabled | default(true) | bool))
 
   always:
     - name: Cleanup async results files
