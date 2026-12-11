@@ -1,5 +1,6 @@
 ---
 dispatch_include_wildcard_vars: false
+dispatch_wildcard_vars_secure_logging: "{{ aap_configuration_secure_logging | default(true) }}"
 
 gateway_configuration_dispatcher_roles:
   - role: gateway_authenticators
