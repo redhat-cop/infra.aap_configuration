@@ -1,5 +1,6 @@
 ---
 - name: include_wildcard_vars | Combine wildcard vars
+  no_log: "{{ dispatch_wildcard_vars_secure_logging | default(true) }}"
   vars:
     var_pattern: "^({{ aap_configuration_all_vars | join('|') }})_.*"
     var_name: "{{ item | regex_replace(var_pattern, '\\1') }}"

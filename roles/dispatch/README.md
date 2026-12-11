@@ -16,6 +16,10 @@ If you wish to run just a subset of roles either use `aap_configuration_dispatch
 
 This option provides a powerful way to organize your configuration. When you set `dispatch_include_wildcard_vars: true`, the role will automatically find and combine settings that you have defined across multiple different variables. This lets you keep your configuration neat and tidy (e.g., defining projects for each environment in separate, organized files) instead of managing one giant list.
 
+The wildcard merge hides task results by default because they can contain credentials.
+`dispatch_wildcard_vars_secure_logging` inherits `aap_configuration_secure_logging` when it is set.
+Set `dispatch_wildcard_vars_secure_logging: false` to show the merge results while debugging.
+
 #### Example Setup and Workflow
 
 This example shows how to structure your files and playbook to use this feature, combining a set of "common" projects with environment-specific ones.
