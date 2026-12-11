@@ -43,11 +43,12 @@
         - __controller_role_team_assignments_job_async_results_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __controller_role_team_assignments_job_async.results }}"
+      loop: "{{ range(__controller_role_team_assignments_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __controller_role_team_assignments_job_async_results_item
+        loop_var: __controller_role_team_assignments_wait_index
         label: "{{ __operation.verb }} Role {{ __controller_role_team_assignments_job_async_results_item.__controller_role_team_assignments_item.role_definition }} | Wait for finish the Roles {{ __operation.action }}"
       vars:
+        __controller_role_team_assignments_job_async_results_item: "{{ __controller_role_team_assignments_job_async.results[__controller_role_team_assignments_wait_index] }}"
         cas_secure_logging: "{{ controller_role_team_assignments_secure_logging }}"
         cas_job_async_results_item: "{{ __controller_role_team_assignments_job_async_results_item }}"
         cas_register_subvar: controller_role_team_assignments
