@@ -50,11 +50,12 @@
         - __gateway_user_accounts_job_async_results_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __gateway_user_accounts_job_async.results }}"
+      loop: "{{ range(__gateway_user_accounts_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __gateway_user_accounts_job_async_results_item
+        loop_var: __gateway_user_accounts_wait_index
         label: "{{ __operation.verb }} Gateway user {{ __gateway_user_accounts_job_async_results_item.__gateway_user_accounts_item.username }} | Wait for finish the Gateway user {{ __operation.action }}"
       vars:
+        __gateway_user_accounts_job_async_results_item: "{{ __gateway_user_accounts_job_async.results[__gateway_user_accounts_wait_index] }}"
         cas_secure_logging: "{{ gateway_users_secure_logging }}"
         cas_async_delay: "{{ gateway_users_async_delay }}"
         cas_async_retries: "{{ gateway_users_async_retries }}"

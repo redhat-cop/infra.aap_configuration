@@ -51,12 +51,13 @@
         - __gateway_service_clusters_job_async_results_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __gateway_service_clusters_job_async.results }}"
+      loop: "{{ range(__gateway_service_clusters_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __gateway_service_clusters_job_async_results_item
+        loop_var: __gateway_service_clusters_wait_index
         label: "{{ __operation.verb }} Gateway service cluster {{ __gateway_service_clusters_job_async_results_item.__gateway_service_clusters_item.name }} | Wait for finish the Gateway service cluster
           {{ __operation.action }}"
       vars:
+        __gateway_service_clusters_job_async_results_item: "{{ __gateway_service_clusters_job_async.results[__gateway_service_clusters_wait_index] }}"
         cas_secure_logging: "{{ gateway_service_clusters_secure_logging }}"
         cas_async_delay: "{{ gateway_service_clusters_async_delay }}"
         cas_async_retries: "{{ gateway_service_clusters_async_retries }}"

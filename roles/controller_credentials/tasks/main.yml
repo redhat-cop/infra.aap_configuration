@@ -48,11 +48,12 @@
         - __credentials_job_async_results_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __credentials_job_async.results }}"
+      loop: "{{ range(__credentials_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __credentials_job_async_results_item
+        loop_var: __credentials_wait_index
         label: "{{ __operation.verb }} Credential {{ __credentials_job_async_results_item.__controller_credentials_item.name }} | Wait for finish the credential {{ __operation.action }}"
       vars:
+        __credentials_job_async_results_item: "{{ __credentials_job_async.results[__credentials_wait_index] }}"
         cas_secure_logging: "{{ controller_configuration_credentials_secure_logging }}"
         cas_async_delay: "{{ controller_configuration_credentials_async_delay }}"
         cas_async_retries: "{{ controller_configuration_credentials_async_retries }}"

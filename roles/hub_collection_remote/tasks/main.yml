@@ -62,12 +62,13 @@
         - __collection_remote_job_async_result_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __collection_remote_job_async.results }}"
+      loop: "{{ range(__collection_remote_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __collection_remote_job_async_result_item
+        loop_var: __collection_remote_wait_index
         label: "{{ __operation.verb }} Collection remote {{ __collection_remote_job_async_result_item.__hub_collection_remote_item.name }} | Wait for finish the Collection
           remote {{ __operation.action }}"
       vars:
+        __collection_remote_job_async_result_item: "{{ __collection_remote_job_async.results[__collection_remote_wait_index] }}"
         cas_secure_logging: "{{ hub_configuration_collection_remote_secure_logging }}"
         cas_async_delay: "{{ hub_configuration_collection_remote_async_delay }}"
         cas_async_retries: "{{ hub_configuration_collection_remote_async_retries }}"

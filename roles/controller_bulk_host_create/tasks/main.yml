@@ -37,10 +37,11 @@
         - __controller_bulk_hosts_job_async_results_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __controller_bulk_hosts_job_async.results }}"
+      loop: "{{ range(__controller_bulk_hosts_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __controller_bulk_hosts_job_async_results_item
+        loop_var: __controller_bulk_hosts_wait_index
       vars:
+        __controller_bulk_hosts_job_async_results_item: "{{ __controller_bulk_hosts_job_async.results[__controller_bulk_hosts_wait_index] }}"
         cas_secure_logging: "{{ controller_configuration_bulk_hosts_secure_logging }}"
         cas_async_delay: "{{ controller_configuration_bulk_hosts_async_delay }}"
         cas_async_retries: "{{ controller_configuration_bulk_hosts_async_retries }}"
