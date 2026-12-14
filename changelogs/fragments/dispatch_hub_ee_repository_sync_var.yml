@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - dispatch - Run ``hub_ee_repository_sync`` when ``hub_ee_repositories`` is defined, the variable that role reads. Before, the dispatcher checked an unused ``hub_ee_repository_sync`` variable, so repository syncs were skipped. The unused variable is also removed from the ``aap_configuration_all_vars`` wildcard variable list (https://github.com/redhat-cop/infra.aap_configuration/issues/1517).
+...

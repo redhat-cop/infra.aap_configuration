@@ -19,7 +19,6 @@ aap_configuration_all_vars:
   - hub_namespaces
   - hub_ee_registries
   - hub_ee_repositories
-  - hub_ee_repository_sync
   - hub_ee_images
   - hub_collection_remotes
   - hub_collection_repositories
