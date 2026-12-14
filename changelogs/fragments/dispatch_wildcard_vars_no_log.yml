@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - dispatch role - Hide wildcard variable merge task results by default to protect credentials. Set ``dispatch_wildcard_vars_secure_logging`` to ``false`` to show the results when debugging.
+...
