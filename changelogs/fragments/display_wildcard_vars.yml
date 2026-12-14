@@ -1,0 +1,4 @@
+---
+minor_changes:
+  - dispatch role - Always display wildcard variables in a safe manner to make it easier to see what is being configured.
+...

@@ -1,5 +1,5 @@
 ---
-- name: Sort out vars that are included
+- name: Include wildcard variables
   ansible.builtin.include_tasks: include_wildcard_vars.yml
   when: dispatch_include_wildcard_vars
   tags: always

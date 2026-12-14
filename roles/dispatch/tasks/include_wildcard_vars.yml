@@ -1,4 +1,12 @@
 ---
+- name: include_wildcard_vars | Display wildcard vars
+  vars:
+    var_pattern: "^({{ aap_configuration_all_vars | join('|') }})_.*"
+    wildcard_vars: "{{ query('ansible.builtin.varnames', var_pattern)
+                       | reject('search', '_(secure_logging|async_retries|async_delay|loop_delay|enforce_defaults)$') }}"
+  ansible.builtin.debug:
+    msg: "{{ wildcard_vars }}"
+
 - name: include_wildcard_vars | Combine wildcard vars
   no_log: "{{ dispatch_wildcard_vars_secure_logging | default(true) }}"
   vars:
