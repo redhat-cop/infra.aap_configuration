@@ -3,6 +3,11 @@ argument_specs:
   main:
     short_description: An Ansible Role to call other roles to create objects on Ansible Automation Platform.
     options:
+      dispatch_wildcard_vars_secure_logging:
+        default: "{{ aap_configuration_secure_logging | default(true) }}"
+        required: false
+        type: bool
+        description: Hide the wildcard variable merge task result. Set to false to show the result when debugging.
       gateway_configuration_dispatcher_roles:
         default:
           - role: gateway_authenticators
