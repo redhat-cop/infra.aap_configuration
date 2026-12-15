@@ -1236,6 +1236,67 @@ releases:
     - trusted_pr_ci.yml
     - trusted_pr_ci_sender.yml
     release_date: '2026-12-01'
+  4.13.0:
+    changes:
+      bugfixes:
+      - collect_async_status - change check for async task completion to use syntax
+        which avoids issues detecting completion correctly
+      - controller_job_templates - Pass an explicitly empty ``scm_branch`` to clear
+        the branch override and use the project default. An omitted or null value
+        continues to follow ``controller_configuration_job_templates_enforce_defaults``
+        (https://github.com/redhat-cop/infra.aap_configuration/issues/1505).
+      - dispatch - Add the missing ``hub_team_roles`` entry to the ``aap_configuration_all_vars``
+        wildcard variable list so the dispatcher picks up ``hub_team_roles`` definitions
+        from all variable files (https://github.com/redhat-cop/infra.aap_configuration/issues/1484).
+      - dispatch - Run ``hub_ee_repository_sync`` when ``hub_ee_repositories`` is
+        defined, the variable that role reads. Before, the dispatcher checked an unused
+        ``hub_ee_repository_sync`` variable, so repository syncs were skipped. The
+        unused variable is also removed from the ``aap_configuration_all_vars`` wildcard
+        variable list (https://github.com/redhat-cop/infra.aap_configuration/issues/1517).
+      - dispatch role - Hide wildcard variable merge task results by default to protect
+        credentials. Set ``dispatch_wildcard_vars_secure_logging`` to ``false`` to
+        show the results when debugging.
+      - eda_controller_tokens - Forward the ``state`` of each token to the module
+        so tokens can be deleted, and resolve the operation translation from the loop
+        item state instead of referencing the task's own async register variable,
+        which is undefined at evaluation time (https://github.com/redhat-cop/infra.aap_configuration/issues/1510).
+      - eda_credential_input_sources - Change the unsupported parameter ``controller_oauthtoken``
+        to the supported ``controller_token`` for the ansible.eda.credential_input_source
+        module (https://github.com/redhat-cop/infra.aap_configuration/issues/1524).
+      - eda_credential_types - Convert escaped Jinja opening delimiters in ``injectors``
+        to standard Jinja syntax and preserve explicit empty mappings (https://github.com/redhat-cop/infra.aap_configuration/issues/1506).
+      - hub_ee_registry_sync - Resolve the operation translation from the loop item
+        state instead of referencing the task's own async register variable, which
+        is undefined at evaluation time.
+      - hub_namespace - Stop sending empty defaults for ``new_name``, ``description``,
+        ``company``, ``avatar_url``, ``resources``, and ``links``. Omitted metadata
+        no longer triggers namespace updates by itself. The ``ansible.hub.ah_namespace``
+        module in ansible.hub 1.1.2 still treats omitted ``groups`` as an empty list
+        (https://github.com/redhat-cop/infra.aap_configuration/issues/1486).
+      minor_changes:
+      - eda roles - Rename the misleading ``Add ...`` task names to ``Managing ...``
+        in ``eda_controller_tokens``, ``eda_credential_input_sources``, ``eda_credential_types``,
+        ``eda_credentials``, ``eda_decision_environments``, ``eda_event_streams``,
+        ``eda_projects``, ``eda_rulebook_activations``, and ``eda_users`` since the
+        roles also update and delete objects (https://github.com/redhat-cop/infra.aap_configuration/issues/1510).
+      - eda_decision_environments - Forward the ``pull_policy`` option to ansible.eda
+        2.10.0 or later, allowing always, missing, or never (https://github.com/redhat-cop/infra.aap_configuration/issues/1508).
+      - eda_projects - Forward ``update_revision_on_launch`` and ``scm_update_cache_timeout``
+        to ansible.eda 2.12.0 or later, and accept ``scm_credential`` as an alias
+        for ``credential`` (https://github.com/redhat-cop/infra.aap_configuration/issues/1507).
+      - hub roles - Rename the misleading ``Add ...`` task names to ``Managing ...``
+        in ``hub_collection_remote``, ``hub_collection_repository``, ``hub_ee_image``,
+        ``hub_ee_registry``, ``hub_ee_repository``, ``hub_group``, ``hub_group_roles``,
+        ``hub_namespace``, ``hub_role``, ``hub_team_roles``, and ``hub_user`` since
+        the roles also update and delete objects (https://github.com/redhat-cop/infra.aap_configuration/issues/1510).
+    fragments:
+    - collect_async_fix.yml
+    - controller_job_templates_scm_branch.yml
+    - dispatch_hub_ee_repository_sync_var.yml
+    - dispatch_wildcard_vars_no_log.yml
+    - eda_role_fixes.yml
+    - hub_role_fixes.yml
+    release_date: '2026-12-15'
   4.2.0:
     changes:
       bugfixes:
