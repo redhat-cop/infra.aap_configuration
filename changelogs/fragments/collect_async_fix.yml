@@ -1,4 +1,0 @@
----
-bugfixes:
-  - collect_async_status - change check for async task completion to use syntax which avoids issues detecting completion correctly
-...
