@@ -85,4 +85,9 @@ argument_specs:
         required: false
         description: Controller Admin User's password on the Ansible Automation Platform Server. This should be stored in an Ansible Vault at vars/controller-secrets.yml or elsewhere and called from a parent playbook. Either username / password or oauthtoken need to be specified.
         type: str
+      aap_token:
+        default: None
+        required: false
+        description: Admin User's token on the Ansible Automation Platform Server. Either username / password or token need to be specified.
+        type: str
 ...

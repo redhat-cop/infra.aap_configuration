@@ -13,7 +13,7 @@ The teams and roles must already exist. Requires private automation hub version 
 |`aap_hostname`|""|yes|URL to the Ansible Automation Platform Server.|127.0.0.1|
 |`aap_username`|""|no|Admin User on the Ansible Automation Platform Server. Either username / password or token need to be specified.||
 |`aap_password`|""|no|Platform Admin User's password on the Server.  This should be stored in an Ansible Vault at vars/platform-secrets.yml or elsewhere and called from a parent playbook.||
-|`hub_token`|""|no|Admin User's token on the Automation Hub Server. This should be stored in an Ansible Vault or elsewhere and called from a parent playbook. Either username / password or token need to be specified.||
+|`aap_token`|""|no|Admin User's token on the Ansible Automation Platform Server. This should be stored in an Ansible Vault or elsewhere and called from a parent playbook. Either username / password or token need to be specified.||
 |`aap_validate_certs`|`true`|no|Whether or not to validate the Ansible Automation Platform Server's SSL certificate.||
 |`aap_request_timeout`|`10`|no|Specify the timeout Ansible should use in requests to the Galaxy or Automation Hub host.||
 |`aap_configuration_collect_logs`|`false`|no|Specify whether to collect async results and continue for all failed async tasks instead of failing on the first error. Collected results are available in the `aap_configuration_role_errors` variable.||
