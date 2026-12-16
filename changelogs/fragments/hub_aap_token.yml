@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - hub roles - Default ``hub_token`` to the shared ``aap_token`` for Automation Hub authentication on AAP 2.6 and later, while retaining support for an explicitly supplied ``hub_token``.
+...
