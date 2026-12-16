@@ -40,6 +40,15 @@ argument_specs:
         required: false
         description: Sets the directory to write the results file for async tasks. The default value is set to  `null` which uses the Ansible Default of `/root/.ansible_async/`.
 
+      # Restart variables
+      eda_configuration_rulebook_activations_restart_on_change:
+        default: false
+        required: false
+        type: bool
+        description: >-
+          Default for the restart_on_change option of each rulebook activation.
+          When true, a running activation whose definition differs is restarted to apply it.
+
       # No_log variables
       eda_configuration_rulebook_activations_secure_logging:
         default: "{{ aap_configuration_secure_logging | default(false) }}"

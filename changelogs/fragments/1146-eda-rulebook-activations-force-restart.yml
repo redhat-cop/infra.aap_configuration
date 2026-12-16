@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - eda_rulebook_activations - ``force_restart`` no longer fails for a rulebook activation that does not exist yet. The activation is created instead.
+...
