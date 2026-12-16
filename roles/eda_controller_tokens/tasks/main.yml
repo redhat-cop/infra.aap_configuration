@@ -40,11 +40,12 @@
         - __controller_tokens_job_async_result_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __controller_tokens_job_async.results }}"
+      loop: "{{ range(__controller_tokens_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __controller_tokens_job_async_result_item
+        loop_var: __controller_tokens_wait_index
         label: "{{ __operation.verb }} Controller token {{ __controller_tokens_job_async_result_item.__token_item.name }} | Wait for finish the Controller token {{ __operation.action }}"
       vars:
+        __controller_tokens_job_async_result_item: "{{ __controller_tokens_job_async.results[__controller_tokens_wait_index] }}"
         cas_secure_logging: "{{ eda_configuration_users_token_secure_logging }}"
         cas_async_delay: "{{ eda_configuration_users_token_async_delay }}"
         cas_async_retries: "{{ eda_configuration_users_token_async_retries }}"

@@ -45,11 +45,12 @@
         - __credential_input_sources_job_async_result_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __credential_input_sources_job_async.results }}"
+      loop: "{{ range(__credential_input_sources_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __credential_input_sources_job_async_result_item
+        loop_var: __credential_input_sources_wait_index
         label: "{{ __operation.verb }} credential input source {{ __credential_input_sources_job_async_result_item.__credential_input_source_item.target_credential }} | Wait for finish the credential input source {{ __operation.action }}"
       vars:
+        __credential_input_sources_job_async_result_item: "{{ __credential_input_sources_job_async.results[__credential_input_sources_wait_index] }}"
         cas_secure_logging: "{{ eda_configuration_credential_input_sources_secure_logging }}"
         cas_async_delay: "{{ eda_configuration_credential_input_sources_async_delay }}"
         cas_async_retries: "{{ eda_configuration_credential_input_sources_async_retries }}"

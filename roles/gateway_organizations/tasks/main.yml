@@ -38,14 +38,15 @@
     - name: Organizations | Wait for finish the configuration
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __gateway_organizations_job_async.results }}"
+      loop: "{{ range(__gateway_organizations_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __gateway_organizations_job_async_results_item
+        loop_var: __gateway_organizations_wait_index
         label: "{{ __operation.verb }} AAP Platform Organizations {{ __gateway_organizations_job_async_results_item.__gateway_organization_item.name }} | Wait for finish the Organizations {{ __operation.action }}"
       when:
         - not ansible_check_mode
         - __gateway_organizations_job_async_results_item.ansible_job_id is defined
       vars:
+        __gateway_organizations_job_async_results_item: "{{ __gateway_organizations_job_async.results[__gateway_organizations_wait_index] }}"
         cas_secure_logging: "{{ gateway_organizations_secure_logging }}"
         cas_async_delay: "{{ gateway_organizations_async_delay }}"
         cas_async_retries: "{{ gateway_organizations_async_retries }}"
@@ -104,11 +105,12 @@
         - __organizations_job_async_results_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __organizations_job_async.results }}"
+      loop: "{{ range(__organizations_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __organizations_job_async_results_item
+        loop_var: __organizations_wait_index
         label: "{{ __operation.verb }} Controller Organization {{ __organizations_job_async_results_item.__controller_organizations_item.name }} | Wait for finish the organization {{ __operation.action }}"
       vars:
+        __organizations_job_async_results_item: "{{ __organizations_job_async.results[__organizations_wait_index] }}"
         cas_secure_logging: "{{ gateway_organizations_secure_logging }}"
         cas_async_delay: "{{ gateway_organizations_async_delay }}"
         cas_async_retries: "{{ gateway_organizations_async_retries }}"

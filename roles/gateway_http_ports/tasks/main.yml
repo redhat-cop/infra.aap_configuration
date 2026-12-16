@@ -43,12 +43,13 @@
         - __gateway_http_ports_job_async_results_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __gateway_http_ports_job_async.results }}"
+      loop: "{{ range(__gateway_http_ports_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __gateway_http_ports_job_async_results_item
+        loop_var: __gateway_http_ports_wait_index
         label: "{{ __operation.verb }} AAP Platform Http Ports {{ __gateway_http_ports_job_async_results_item.__gateway_http_ports_item.name }} | Wait for finish the
           Http Ports {{ __operation.action }}"
       vars:
+        __gateway_http_ports_job_async_results_item: "{{ __gateway_http_ports_job_async.results[__gateway_http_ports_wait_index] }}"
         cas_secure_logging: "{{ gateway_http_ports_secure_logging }}"
         cas_async_delay: "{{ gateway_http_ports_async_delay }}"
         cas_async_retries: "{{ gateway_http_ports_async_retries }}"

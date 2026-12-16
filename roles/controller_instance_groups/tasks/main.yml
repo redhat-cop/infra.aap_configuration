@@ -50,12 +50,13 @@
         - __instance_groups_job_async_results_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __instance_groups_job_async.results }}"
+      loop: "{{ range(__instance_groups_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __instance_groups_job_async_results_item
+        loop_var: __instance_groups_wait_index
         label: "{{ __operation.verb }} Controller instance group {{ __instance_groups_job_async_results_item.__controller_instance_group_item.name }} | Wait for finish
           the instance groups {{ __operation.action }}"
       vars:
+        __instance_groups_job_async_results_item: "{{ __instance_groups_job_async.results[__instance_groups_wait_index] }}"
         cas_secure_logging: "{{ controller_configuration_instance_groups_secure_logging }}"
         cas_async_delay: "{{ controller_configuration_instance_groups_async_delay }}"
         cas_async_retries: "{{ controller_configuration_instance_groups_async_retries }}"

@@ -43,11 +43,12 @@
         - __event_streams_job_async_result_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __event_streams_job_async.results }}"
+      loop: "{{ range(__event_streams_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __event_streams_job_async_result_item
+        loop_var: __event_streams_wait_index
         label: "{{ __operation.verb }} Event stream {{ __event_streams_job_async_result_item.__event_stream_item.name }} | Wait for finish the Event stream {{ __operation.action }}"
       vars:
+        __event_streams_job_async_result_item: "{{ __event_streams_job_async.results[__event_streams_wait_index] }}"
         cas_secure_logging: "{{ eda_configuration_event_streams_secure_logging }}"
         cas_async_delay: "{{ eda_configuration_event_streams_async_delay }}"
         cas_async_retries: "{{ eda_configuration_event_streams_async_retries }}"

@@ -14,20 +14,24 @@
 
     - name: Evaluate custom collections for skip
       ansible.builtin.include_tasks: evaluate_custom_collection_item.yml
-      loop: "{{ hub_custom_collections }}"
+      loop: "{{ range(hub_custom_collections | length) | list }}"
       loop_control:
-        loop_var: __hub_collection_item
+        loop_var: __hub_collection_index
         label: "{{ __hub_collection_item.collection_name }}"
         pause: "{{ hub_configuration_publish_loop_delay }}"
+      vars:
+        __hub_collection_item: "{{ hub_custom_collections[__hub_collection_index] }}"
       when: hub_collection_list | length == 0
 
     - name: Evaluate hub_collection_list local collections for skip
       ansible.builtin.include_tasks: evaluate_custom_collection_item.yml
-      loop: "{{ hub_collection_list | reject('string') | list }}"
+      loop: "{{ range(hub_collection_list | reject('string') | list | length) | list }}"
       loop_control:
-        loop_var: __hub_collection_item
+        loop_var: __hub_collection_index
         label: "{{ __hub_collection_item.collection_name }}"
         pause: "{{ hub_configuration_publish_loop_delay }}"
+      vars:
+        __hub_collection_item: "{{ (hub_collection_list | reject('string') | list)[__hub_collection_index] }}"
       when: hub_collection_list | length > 0
 
     - name: Evaluate pre-built collection tarballs for skip
@@ -136,10 +140,11 @@
         - __publish_job_async_result_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __publish_job_async.results | default([]) }}"
+      loop: "{{ range(__publish_job_async.results | default([]) | length) | list }}"
       loop_control:
-        loop_var: __publish_job_async_result_item
+        loop_var: __publish_wait_index
       vars:
+        __publish_job_async_result_item: "{{ (__publish_job_async.results | default([]))[__publish_wait_index] }}"
         cas_secure_logging: "{{ hub_configuration_publish_secure_logging }}"
         cas_async_delay: "{{ hub_configuration_publish_async_delay }}"
         cas_async_retries: "{{ hub_configuration_publish_async_retries }}"

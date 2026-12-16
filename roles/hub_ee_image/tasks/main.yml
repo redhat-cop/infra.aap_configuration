@@ -42,11 +42,12 @@
         - __ee_images_job_async_result_item.ansible_job_id is defined
       ansible.builtin.include_role:
         name: infra.aap_configuration.collect_async_status
-      loop: "{{ __ee_images_job_async.results }}"
+      loop: "{{ range(__ee_images_job_async.results | length) | list }}"
       loop_control:
-        loop_var: __ee_images_job_async_result_item
+        loop_var: __ee_images_wait_index
         label: "{{ __operation.verb }} EE Image {{ __ee_images_job_async_result_item.__ee_image_item.name }} | Wait for finish the EE image {{ __operation.action }}"
       vars:
+        __ee_images_job_async_result_item: "{{ __ee_images_job_async.results[__ee_images_wait_index] }}"
         cas_secure_logging: "{{ hub_configuration_ee_image_secure_logging }}"
         cas_async_delay: "{{ hub_configuration_ee_image_async_delay }}"
         cas_async_retries: "{{ hub_configuration_ee_image_async_retries }}"
