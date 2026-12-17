@@ -27,11 +27,10 @@ Available tags:
 - jobtemplates
 - workflows
 - schedules
-- roles
 
 ## Requirements
 
-This content utilizes the controller_configuration collection and the awx.awx or ansible.tower or ansible.controller collections.  You will need connectivity to a Private Automation Hub server which has synchronized these collections or to the internet so that the collections can be installed.
+This content utilizes the controller_configuration collection and the ansible.platform collection.  You will need connectivity to a Private Automation Hub server which has synchronized these collections or to the internet so that the collections can be installed.
 
 You will also need Tower or Controller credentials with sufficient permissions to create the objects you define as code.  This will need to be a local account within the cluster and not an externally (such as ldap) authenticated account.
 
@@ -227,14 +226,6 @@ controller_notification_templates
     Dictionary of notification templates to create.  One example exists that will need to be filled in.  You can also copy / paste the example for additional notification templates.
 ```
 
-`vars/controller_roles.yml`:
-
-```yaml
-controller_roles
-
-    Dictionary of roles to define.  One example exists that will need to be filled in.  You can also copy / paste the example for additional roles.
-```
-
 `vars/controller_instance_groups.yml`:
 
 ```yaml
@@ -245,7 +236,7 @@ controller_instance_groups
 
 ## Dependencies
 
-A combination of `ansible.controller` or `ansible.tower` or `awx.awx` and
+The `ansible.platform` and
 `controller_configuration` collections.
 
 ## Playbook Execution

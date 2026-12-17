@@ -223,10 +223,6 @@ argument_specs:
 #            type:  list
 #            elements: str
 #            description: The labels applied to this job template.
-#          custom_virtualenv:
-#            required: false
-#            type: str
-#            description: Local absolute file path containing a custom Python virtualenv to use.
 #          notification_templates_started:
 #            required: false
 #            type: list

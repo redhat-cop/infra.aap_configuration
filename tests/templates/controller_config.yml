@@ -19,7 +19,6 @@
 #   - ees
 #   - instancegroups
 #   - notifications
-#   - roles
 
 
 ---
@@ -28,7 +27,7 @@
   connection: local
   gather_facts: false
   collections:
-    - ansible.controller
+    - ansible.platform
     - infra.aap_configuration
 
   vars:
@@ -177,10 +176,4 @@
         - alltags
         - schedules
 
-    - name: Include task for managing roles
-      ansible.builtin.include_tasks: tasks/manage_roles.yml
-      tags:
-        - never
-        - alltags
-        - roles
 ...

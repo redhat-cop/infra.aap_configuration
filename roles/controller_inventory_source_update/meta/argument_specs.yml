@@ -92,10 +92,6 @@ argument_specs:
 #            required: false
 #            type: bool
 #            description: Unused in this role
-#          custom_virtualenv:
-#            required: false
-#            type: str
-#            description: Unused in this role
 #          verbosity:
 #            required: false
 #            type: int
