@@ -133,31 +133,11 @@ When `aap_configuration_autocreate_labels` is set to `true`, labels referenced o
 |`webhook_credential`|""|no|str|Personal Access Token for posting back the status to the service API|
 |`scm_branch`|""|no|str|Branch to use for the job. Set to `''` to use the project's default branch. Omitting the key or setting it to `null` preserves the existing branch unless `controller_configuration_job_templates_enforce_defaults` is enabled, in which case it clears the override. A branch override requires `allow_override: true` on the project.|
 |`labels`|""|no|list|The labels applied to this job template. Set to `[]` to remove all labels. Omitting this key leaves existing labels unchanged. NOTE: Labels must be created with the [labels](https://github.com/redhat-cop/aap_configuration/tree/devel/roles/controller_labels) role first, an error will occur if the label supplied to this role does not exist. Labels can be automatically created if `aap_configuration_autocreate_labels` is set to `true` and organization is defined on the job template.|
-|`custom_virtualenv`|""|no|str|Local absolute file path containing a custom Python virtualenv to use.|
 |`notification_templates_started`|""|no|list|The notifications on started to use for this organization in a list. Set to `[]` to remove all. Omitting this key leaves existing notifications unchanged.|
 |`notification_templates_success`|""|no|list|The notifications on success to use for this organization in a list. Set to `[]` to remove all. Omitting this key leaves existing notifications unchanged.|
 |`notification_templates_error`|""|no|list|The notifications on error to use for this organization in a list. Set to `[]` to remove all. Omitting this key leaves existing notifications unchanged.|
 |`state`|`present`|no|str|Desired state of the resource.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
-|`roles`|""|no|obj|Controller roles to apply to the job template. See roles section below for how to apply.|
-
-#### Applying roles to users or teams
-
-You can apply roles to users or teams using the `roles` field. This is applied as a dictionary as follows:
-
-```yaml
-- name: my_jt
-  roles:
-    execute:
-      teams:
-        - myteam1
-        - myteam2
-    admin:
-      users:
-        - sysadmin1
-```
-
-This functionality can be disabled by setting `aap_configuration_apply_object_roles` as `false`.
 
 ### Surveys
 

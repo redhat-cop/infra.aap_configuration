@@ -16,10 +16,6 @@ argument_specs:
 #            required: false
 #            type: str
 #            description: Description to use for the organization.
-#          custom_virtualenv:
-#            required: false
-#            type: str
-#            description: Local absolute file path containing a custom Python virtualenv to use.
 #          max_hosts:
 #            required: false
 #            type: int

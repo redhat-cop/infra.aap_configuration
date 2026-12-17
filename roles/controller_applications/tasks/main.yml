@@ -6,7 +6,7 @@
   no_log: "{{ controller_configuration_applications_secure_logging }}"
   block:
     - name: Managing Controller Applications
-      ansible.controller.application:
+      ansible.platform.application:
         name: "{{ __application_item.name | mandatory }}"
         new_name: "{{ __application_item.new_name | default(omit, true) }}"
         organization: "{{ __application_item.organization | mandatory }}"
@@ -18,12 +18,12 @@
         state: "{{ __application_item.state | default(platform_state | default('present')) }}"
 
         # Role specific options
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ aap_applications }}"
       loop_control:
         loop_var: __application_item
@@ -32,7 +32,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __applications_job_async
-      changed_when: (__applications_job_async.changed if ansible_check_mode else false)
+      changed_when: (__applications_job_async.changed if (ansible_check_mode or __applications_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__application_item.state | default(platform_state) | default('present')] }}"
 

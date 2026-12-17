@@ -13,11 +13,8 @@
         first_name: "{{ __gateway_user_accounts_item.first_name | default(omit, true) }}"
         last_name: "{{ __gateway_user_accounts_item.last_name | default(omit, true) }}"
         is_superuser: "{{ __gateway_user_accounts_item.is_superuser | default(omit) }}"
-        is_platform_auditor: "{{ __gateway_user_accounts_item.is_platform_auditor | default(omit) }}"
         update_secrets: "{{ __gateway_user_accounts_item.update_secrets | default(omit) }}"
-        organizations: "{{ __gateway_user_accounts_item.organizations | default(omit) }}"
-        authenticators: "{{ __gateway_user_accounts_item.authenticators | default(omit) }}"
-        authenticator_uid: "{{ __gateway_user_accounts_item.authenticator_uid | default(omit) }}"
+        associated_authenticators: "{{ __gateway_user_accounts_item.associated_authenticators | default(omit) }}"
         state: "{{ __gateway_user_accounts_item.state | default(platform_state | default(omit, true)) }}"
 
         # Role Standard Options
@@ -35,7 +32,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __gateway_user_accounts_job_async
-      changed_when: (__gateway_user_accounts_job_async.changed if ansible_check_mode else false)
+      changed_when: (__gateway_user_accounts_job_async.changed if (ansible_check_mode or __gateway_user_accounts_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__gateway_user_accounts_item.state | default(platform_state) | default('present')] }}"
 

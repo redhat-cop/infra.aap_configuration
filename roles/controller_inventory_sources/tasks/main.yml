@@ -5,7 +5,7 @@
   no_log: "{{ controller_configuration_inventory_sources_secure_logging }}"
   block:
     - name: Managing Inventory Sources
-      ansible.controller.inventory_source:
+      ansible.platform.inventory_source:
         name: "{{ __controller_source_item.name | mandatory }}"
         new_name: "{{ __controller_source_item.new_name | default(omit, true) }}"
         description: "{{ __controller_source_item.description | default(('' if controller_configuration_inventory_sources_enforce_defaults else omit), true) }}"
@@ -22,7 +22,6 @@
         execution_environment: "{{ __controller_source_item.execution_environment | default(omit, true) }}"
         overwrite: "{{ __controller_source_item.overwrite | default((false if controller_configuration_inventory_sources_enforce_defaults else omit)) }}"
         overwrite_vars: "{{ __controller_source_item.overwrite_vars | default((false if controller_configuration_inventory_sources_enforce_defaults else omit)) }}"
-        custom_virtualenv: "{{ __controller_source_item.custom_virtualenv | default(('' if controller_configuration_inventory_sources_enforce_defaults else omit), true) }}"
         timeout: "{{ __controller_source_item.timeout | default(0, true) if __controller_source_item.timeout is defined or controller_configuration_inventory_sources_enforce_defaults else omit }}"
         verbosity: "{{ __controller_source_item.verbosity | default((1 if controller_configuration_inventory_sources_enforce_defaults else omit)) }}"
         update_on_launch: "{{ __controller_source_item.update_on_launch | default((false if controller_configuration_inventory_sources_enforce_defaults else omit)) }}"
@@ -35,12 +34,12 @@
         notification_templates_error: "{{ __controller_source_item.notification_templates_error | default((__controller_source_item.related.notification_templates_error | map(attribute='name') | list if __controller_source_item.related.notification_templates_error is defined)) | default(([] if controller_configuration_inventory_sources_enforce_defaults else omit), true) }}"
 
         # Role Standard Options
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ inventory_sources if inventory_sources is defined else controller_inventory_sources }}"
       loop_control:
         loop_var: __controller_source_item
@@ -49,7 +48,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __inventory_source_job_async
-      changed_when: (__inventory_source_job_async.changed if ansible_check_mode else false)
+      changed_when: (__inventory_source_job_async.changed if (ansible_check_mode or __inventory_source_job_async.ansible_job_id is not defined) else false)
       when: (__controller_source_item.source | default(('scm' if controller_configuration_inventory_sources_enforce_defaults else omit), true)) != "constructed"
       vars:
         __inventory_source_is_scm: "{{ controller_configuration_inventory_sources_enforce_defaults and (__controller_source_item.source | default('scm')) == 'scm' }}"

@@ -1,0 +1,8 @@
+---
+minor_changes:
+  - gateway_ca_certificates - New role to manage CA certificates with ``ansible.platform.ca_certificate``.
+  - gateway_feature_flags - New role to manage feature flags with ``ansible.platform.feature_flag``.
+  - gateway_service_types - New role to manage service types with ``ansible.platform.service_type``.
+  - gateway_ui_plugin_routes - New role to manage UI plugin routes with ``ansible.platform.ui_plugin_route``.
+  - dispatch - Add the new gateway_ca_certificates, gateway_feature_flags, gateway_service_types and gateway_ui_plugin_routes roles to the gateway dispatcher.
+...

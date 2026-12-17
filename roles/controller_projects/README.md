@@ -93,7 +93,6 @@ This also speeds up the overall role.
 |`scm_update_cache_timeout`|""|no|str|Cache Timeout to cache prior project syncs for a certain number of seconds. Only valid if scm_update_on_launch is to true, otherwise ignored.|
 |`allow_override`|""|no|str|Allow changing the SCM branch or revision in a job template that uses this project.|
 |`timeout`|""|no|int|The amount of time (in seconds) to run before the SCM Update is canceled. A value of 0 means no timeout.|
-|`custom_virtualenv`|""|no|str|Local absolute file path containing a custom Python virtualenv to use.|
 |`notification_templates_started`|""|no|list|The notifications on started to use for this organization in a list.|
 |`notification_templates_success`|""|no|list|The notifications on success to use for this organization in a list.|
 |`notification_templates_error`|""|no|list|The notifications on error to use for this organization in a list.|
@@ -102,29 +101,6 @@ This also speeds up the overall role.
 |`wait`|""|no|bool|Provides option to wait for completed project sync before returning.|
 |`update_project`|`false`|no|bool|Force project to update after changes.Used in conjunction with wait, interval, and timeout.|
 |`interval`|`controller_configuration_projects_async_delay`|no|float|The interval to request an update from controller. Requires wait.|
-|`roles`|""|no|obj|Controller roles to apply to the project. See roles section below for how to apply.|
-
-#### Applying roles to users or teams
-
-You can apply roles to users or teams using the `roles` field. This is applied as a dictionary as follows:
-
-```yaml
-- name: my_project
-  roles:
-    use:
-      teams:
-        - myteam1
-        - myteam2
-    admin:
-      users:
-        - sysadmin1
-    update:
-      teams:
-        - myteam1
-        - myteam2
-```
-
-This functionality can be disabled by setting `aap_configuration_apply_object_roles` as `false`.
 
 ### Standard Project Data Structure
 

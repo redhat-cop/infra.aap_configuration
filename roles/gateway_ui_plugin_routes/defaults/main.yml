@@ -1,0 +1,32 @@
+---
+
+# These are the default variables common to most gw_conf roles
+# You shouldn't need to define them again and again but they should be defined
+# aap_hostname: "{{ inventory_hostname }}"
+# gateway_token: ""
+# aap_validate_certs: false
+
+# These are the default variables specific to the ui_plugin_routes role
+
+# a list of dictionaries describing the ui plugin routes
+ui_plugin_routes: []
+# possible fields:
+#  - name
+#  - new_name
+#  - description
+#  - ui_plugin_path
+#  - http_port
+#  - service_cluster
+#  - is_service_https
+#  - service_port
+#  - node_tags
+#  - order
+#  - request_timeout_seconds
+#  - idle_timeout_seconds
+#  - state
+gateway_ui_plugin_routes_secure_logging: "{{ aap_configuration_secure_logging | default('false') }}"
+gateway_ui_plugin_routes_async_retries: "{{ aap_configuration_async_retries | default(50) }}"
+gateway_ui_plugin_routes_async_delay: "{{ aap_configuration_async_delay | default(1) }}"
+gateway_ui_plugin_routes_loop_delay: "{{ aap_configuration_loop_delay | default(0) }}"
+aap_configuration_async_dir:
+...

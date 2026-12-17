@@ -79,10 +79,6 @@ argument_specs:
 #            required: false
 #            type: bool
 #            description: Override vars in child groups and hosts with those from external source.
-#          custom_virtualenv:
-#            required: false
-#            type: str
-#            description: Local absolute file path containing a custom Python virtualenv to use.
 #          timeout:
 #            required: false
 #            type: int

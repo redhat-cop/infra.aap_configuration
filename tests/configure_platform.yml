@@ -149,13 +149,13 @@
         var: launched_controller_workflows
 
     - name: Wait for workflow to finish
-      ansible.controller.job_wait:
+      ansible.platform.job_wait:
         job_id: "{{ launched_controller_workflows.results[0].id }}"
         job_type: workflow_jobs
         timeout: 180
-        controller_username: "{{ aap_username }}"
-        controller_password: "{{ aap_password }}"
-        controller_host: "{{ aap_hostname }}"
-        validate_certs: "{{ aap_validate_certs }}"
+        gateway_username: "{{ aap_username }}"
+        gateway_password: "{{ aap_password }}"
+        gateway_hostname: "{{ aap_hostname }}"
+        gateway_validate_certs: "{{ aap_validate_certs }}"
       ignore_errors: true # noqa ignore-errors
 ...

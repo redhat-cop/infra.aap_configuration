@@ -172,9 +172,9 @@ controller_license:
 
 ## Limitations
 
-- The role still stages a zip on disk before calling `ansible.controller.license` because that module requires a file path, and `manifest_url` / `manifest_content` must be materialized. Staging no longer assumes `/tmp`; it uses `ansible.builtin.tempfile` unless `controller_license_manifest_path` is set.
+- The role still stages a zip on disk before calling `ansible.platform.license` because that module requires a file path, and `manifest_url` / `manifest_content` must be materialized. Staging no longer assumes `/tmp`; it uses `ansible.builtin.tempfile` unless `controller_license_manifest_path` is set.
 - The subscription lookup (`use_lookup: true`) requires Red Hat credentials to be provided as separate variables (`redhat_subscription_username`/`redhat_subscription_password` or `redhat_subscription_client_id`/`redhat_subscription_client_secret`), not inside the `controller_license` dict.
-- The `client_id`/`client_secret` service account parameters require `ansible.controller` collection version 4.6+ (or the equivalent `awx.awx` version that includes service account support in the `subscriptions` module).
+- The `client_id`/`client_secret` service account parameters require an `ansible.platform` version whose `subscriptions` module supports service accounts.
 - The `filters` option performs client-side filtering on the subscription list returned by the Red Hat API. If no subscriptions match the filters, the role will fail when attempting to access the subscription at the index specified by `list_num`.
 
 ## License

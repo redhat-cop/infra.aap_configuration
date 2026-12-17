@@ -6,23 +6,21 @@
   no_log: "{{ eda_configuration_users_secure_logging }}"
   block:
     - name: Managing EDA Controller Users
-      ansible.eda.user:
+      ansible.platform.user:
         username: "{{ __user_item.username }}"
-        new_username: "{{ __user_item.new_username | default(omit) }}"
         first_name: "{{ __user_item.first_name | default(omit) }}"
         last_name: "{{ __user_item.last_name | default(omit) }}"
         email: "{{ __user_item.email | default(omit) }}"
         password: "{{ __user_item.password | default(omit) }}"
         update_secrets: "{{ __user_item.update_secrets | default(omit) }}"
         is_superuser: "{{ __user_item.is_superuser | default(omit) }}"
-        roles: "{{ __user_item.roles | default(omit) }}"
         state: "{{ __user_item.state | default(platform_state | default('present')) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ aap_user_accounts }}"
       loop_control:
         loop_var: __user_item
@@ -31,7 +29,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __users_job_async
-      changed_when: (__users_job_async.changed if ansible_check_mode else false)
+      changed_when: (__users_job_async.changed if (ansible_check_mode or __users_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__user_item.state | default(platform_state) | default('present')] }}"
 

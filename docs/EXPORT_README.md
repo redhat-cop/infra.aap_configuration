@@ -31,16 +31,16 @@ awx export --conf.host https://localhost --conf.username admin --conf.password *
   connection: local
   gather_facts: false
   collections:
-    - ansible.controller
+    - ansible.platform
   environment:
-     CONTROLLER_HOST: https://localhost
-     CONTROLLER_USERNAME: admin
-     CONTROLLER_PASSWORD: password
-     CONTROLLER_VERIFY_SSL: false
+     AAP_HOSTNAME: https://localhost
+     AAP_USERNAME: admin
+     AAP_PASSWORD: password
+     AAP_VALIDATE_CERTS: false
 
   tasks:
     - name: Export projects
-      ansible.controller.export: # or awx.awx.export
+      ansible.platform.export:
         projects: all
       register: export_results
 

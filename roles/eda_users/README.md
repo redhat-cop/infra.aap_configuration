@@ -55,14 +55,14 @@ This also speeds up the overall role.
 |Variable Name|Default Value|Required|Type|Description|
 |:---:|:---:|:---:|:---:|:---:|
 |`username`|""|yes|str|Username. Must contain only letters, numbers, and `@.+-_` characters.|
-|`new_username`|""|no|str|Setting this option will change the existing username (looked up via the name field.)|
+|`new_username`|""|no|str|Not supported by `ansible.platform`; this option is ignored.|
 |`first_name`|""|no|str|First ame of the user.|
 |`last_name`|""|no|str|Last name of the user.|
 |`email`|""|no|str|User's email address.|
 |`password`|""|yes|str|Password to use for the user.|
 |`update_secrets`|true|no|bool|Setting true will always change password if user specifies password. Password will only change if false if other fields change.|
 |`is_superuser`|""|no|bool|Make user as superuser.|
-|`roles`|""|yes|list|Roles the user will have. Current acceptable values are: Viewer, Auditor, Editor, Contributor, Operator, Admin.|
+|`roles`|""|yes|list|Not supported by `ansible.platform`; this option is ignored.|
 |`state`|`present`|no|str|Desired state of the user.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
 

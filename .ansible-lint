@@ -69,6 +69,8 @@ mock_modules:
   - ansible.platform.application
   - ansible.platform.authenticator_map
   - ansible.platform.authenticator
+  - ansible.platform.ca_certificate
+  - ansible.platform.feature_flag
   - ansible.platform.http_port
   - ansible.platform.organization
   - ansible.platform.role_definition
@@ -79,8 +81,10 @@ mock_modules:
   - ansible.platform.service_key
   - ansible.platform.service_node
   - ansible.platform.service
+  - ansible.platform.service_type
   - ansible.platform.settings
   - ansible.platform.team
+  - ansible.platform.ui_plugin_route
   - ansible.platform.user
   - ansible.hub.ah_collection
   - ansible.hub.collection_remote

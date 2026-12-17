@@ -1,0 +1,28 @@
+---
+galaxy_info:
+  role_name: gateway_ca_certificates
+  author: Red Hat
+  description: An Ansible Role to manage CA certificates on automation platform gateway.
+  company: Red Hat
+
+  # If the issue tracker for your role is not on github, uncomment the
+  # next line and provide a value
+  # issue_tracker_url: http://example.com/issue/tracker
+  license: GPL-3.0-or-later
+
+  min_ansible_version: 2.16.0
+
+  platforms:
+    - name: EL
+      versions:
+        - all
+
+  galaxy_tags:
+    - gateway
+    - aap
+    - configuration
+    - cacertificates
+
+dependencies:
+  - role: global_vars
+...

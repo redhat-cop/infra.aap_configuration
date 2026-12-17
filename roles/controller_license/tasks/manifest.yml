@@ -63,19 +63,19 @@
         - not controller_license.manifest is defined
 
     - name: manifest | Install the Controller license
-      ansible.controller.license:
+      ansible.platform.license:
         manifest: "{{ __controller_manifest_path | default(omit) }}"
         subscription_id: "{{ controller_license.subscription_id | default(omit) }}"
         force: "{{ controller_license.force | default(omit) }}"
         state: "{{ controller_license.state | default(omit) }}"
 
         # Role Standard Options
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       no_log: "{{ controller_configuration_license_secure_logging }}"
       when: controller_license is defined
   always:

@@ -6,18 +6,18 @@
   no_log: "{{ controller_configuration_settings_secure_logging }}"
   block:
     - name: Update Ansible Controller Settings from dictionary or list of dictionaries
-      ansible.controller.settings:
+      ansible.platform.controller_settings:
         settings: "{{ __controller_setting_item.settings | default(omit, true) }}"
         name: "{{ __controller_setting_item.name | default(omit, true) }}"
         value: "{{ __controller_setting_item.value | default(omit) }}"
 
         # Role Standard Options
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       # controller_settings must be either a dictionary/mapping or a list of dictionaries
       loop: "{{ controller_settings is mapping | ternary([controller_settings], controller_settings) }}"
       loop_control:
@@ -27,7 +27,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __controller_setting_job_async
-      changed_when: (__controller_setting_job_async.changed if ansible_check_mode else false)
+      changed_when: (__controller_setting_job_async.changed if (ansible_check_mode or __controller_setting_job_async.ansible_job_id is not defined) else false)
 
     - name: Flag for errors (check mode only)
       ansible.builtin.set_fact:
