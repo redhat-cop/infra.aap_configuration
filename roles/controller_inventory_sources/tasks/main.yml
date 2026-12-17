@@ -48,7 +48,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __inventory_source_job_async
-      changed_when: (__inventory_source_job_async.changed if ansible_check_mode else false)
+      changed_when: (__inventory_source_job_async.changed if (ansible_check_mode or __inventory_source_job_async.ansible_job_id is not defined) else false)
       when: (__controller_source_item.source | default(('scm' if controller_configuration_inventory_sources_enforce_defaults else omit), true)) != "constructed"
       vars:
         __inventory_source_is_scm: "{{ controller_configuration_inventory_sources_enforce_defaults and (__controller_source_item.source | default('scm')) == 'scm' }}"

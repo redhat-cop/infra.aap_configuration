@@ -28,7 +28,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __controller_role_user_assignments_job_async
-      changed_when: (__controller_role_user_assignments_job_async.changed if ansible_check_mode else false)
+      changed_when: (__controller_role_user_assignments_job_async.changed if (ansible_check_mode or __controller_role_user_assignments_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__controller_role_user_assignments_item.state | default(platform_state) | default('present')] }}"
 

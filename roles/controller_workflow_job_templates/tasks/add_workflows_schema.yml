@@ -49,7 +49,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __workflows_node_async
-      changed_when: (__workflows_node_async.changed if ansible_check_mode else false)
+      changed_when: (__workflows_node_async.changed if (ansible_check_mode or __workflows_node_async.ansible_job_id is not defined) else false)
 
     - name: add_workflows_schema | Flag for errors (check mode only)
       ansible.builtin.set_fact:
@@ -105,7 +105,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __workflows_link_async
-      changed_when: (__workflows_link_async.changed if ansible_check_mode else false)
+      changed_when: (__workflows_link_async.changed if (ansible_check_mode or __workflows_link_async.ansible_job_id is not defined) else false)
 
     - name: add_workflows_schema | Flag for errors (check mode only)
       ansible.builtin.set_fact:

@@ -140,6 +140,10 @@ AAP token module would be invoked with this code:
 
 ### Error Handling
 
+> **Note:** The `ansible.platform` modules do not run asynchronously: they ignore `async`/`poll` and return the final result immediately.
+> Roles that call them process their objects one at a time and skip the wait step described below. Roles that call `ansible.hub` modules still run asynchronously.
+> This is tracked in [AAP-105699](https://redhat.atlassian.net/browse/AAP-105699) and should be resolved once `ansible.platform` implements async execution.
+
 Many of the roles in this collection use asynchronous tasks to perform their
 actions. By default the first failed asynchronous task will cause the playbook to
 fail. Setting the `aap_configuration_collect_logs` variable to `true` will
