@@ -76,14 +76,14 @@ This also speeds up the overall role.
 |Variable Name|Default Value|Required|Type|Description|
 |:---:|:---:|:---:|:---:|:---:|
 |`username`|""|yes|str|The username of the user|
-|`new_username`|""|yes|str|Setting this option will change the existing username (looked up via the username field).|
+|`new_username`|""|yes|str|Not supported by `ansible.platform`; this option is ignored.|
 |`password`|"{{ controller_user_default_password }}"|no|str|The password of the user|
 |`email`|""|yes|str|The email of the user|
 |`first_name`|""|no|str|The first name of the user|
 |`last_name`|""|no|str|The last name of the user|
 |`is_superuser`|false|no|bool|Whether the user is a superuser|
-|`is_system_auditor`|false|no|bool|Whether the user is an auditor|
-|`organization`|""|no|str|The name of the organization the user belongs to.<br />Added in awx.awx >= 20.0.0 DOES NOT exist in ansible.controller yet.|
+|`is_system_auditor`|false|no|bool|Not supported by `ansible.platform`; this option is ignored.|
+|`organization`|""|no|str|Not supported by `ansible.platform`; this option is ignored.|
 |`state`|`present`|no|str|Desired state of the resource.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
 |`update_secrets`|true|no|bool|true will always change password if user specifies password, even if API gives $encrypted$ for password. false will only set the password if other values change too.|

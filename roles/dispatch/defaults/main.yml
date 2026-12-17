@@ -281,11 +281,6 @@ controller_configuration_dispatcher_roles:
     tags:
       - schedules
       - controller_schedules
-  - role: controller_roles
-    var: controller_roles
-    tags:
-      - roles
-      - controller_roles
   - role: controller_job_launch
     var: controller_launch_jobs
     tags:

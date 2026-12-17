@@ -6,7 +6,7 @@
   no_log: "{{ controller_configuration_instances_secure_logging }}"
   block:
     - name: Add Controller Instance
-      ansible.controller.instance:
+      ansible.platform.instance:
         hostname: "{{ __controller_instance_item.hostname | mandatory }}"
         capacity_adjustment: "{{ __controller_instance_item.capacity_adjustment | default((1.0 if controller_configuration_instances_enforce_defaults else omit), true) }}"
         enabled: "{{ __controller_instance_item.enabled | default((true if controller_configuration_instances_enforce_defaults else omit), true) }}"
@@ -18,12 +18,12 @@
         peers_from_control_nodes: "{{ __controller_instance_item.peers_from_control_nodes | default((false if controller_configuration_instances_enforce_defaults else omit), true) }}"
 
         # Role Standard Options
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ controller_instances }}"
       loop_control:
         loop_var: __controller_instance_item

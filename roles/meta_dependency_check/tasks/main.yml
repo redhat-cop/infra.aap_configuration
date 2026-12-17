@@ -31,23 +31,15 @@
 - name: Dependency check block
   when: controller_dependency_check | bool
   block:
-    - name: Check awx.awx is installed
-      ansible.builtin.command: ansible-galaxy collection verify awx.awx
+    - name: Check ansible.platform is installed
+      ansible.builtin.command: ansible-galaxy collection verify ansible.platform
       failed_when: false
       changed_when: false
-      register: upstream_dep
+      register: platform_dep
 
-    - name: Check ansible.controller is installed
-      ansible.builtin.command: ansible-galaxy collection verify ansible.controller
-      failed_when: false
-      changed_when: false
-      register: downstream_dep
-
-    - name: Ensure one is installed
+    - name: Ensure ansible.platform is installed
       ansible.builtin.fail:
-        msg: One of awx.awx or ansible.controller must be installed
-      when:
-        - "'ERROR!' in upstream_dep.stderr"
-        - "'ERROR!' in downstream_dep.stderr"
+        msg: The ansible.platform collection must be installed
+      when: "'ERROR!' in platform_dep.stderr"
 
 ...

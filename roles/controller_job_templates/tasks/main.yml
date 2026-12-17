@@ -13,13 +13,12 @@
   no_log: "{{ controller_configuration_job_templates_secure_logging }}"
   block:
     - name: Managing Controller Job Templates
-      ansible.controller.job_template:
+      ansible.platform.job_template:
         name: "{{ __controller_template_item.name | mandatory }}"
         new_name: "{{ __controller_template_item.new_name | default(omit, true) }}"
         copy_from: "{{ __controller_template_item.copy_from | default(omit, true) }}"
         description: "{{ __controller_template_item.description | default(('' if controller_configuration_job_templates_enforce_defaults else omit), true) }}"
         execution_environment: "{{ __controller_template_item.execution_environment.name | default(__controller_template_item.execution_environment | default(omit, true)) }}"
-        custom_virtualenv: "{{ __controller_template_item.custom_virtualenv | default(('' if controller_configuration_job_templates_enforce_defaults else omit), true) }}"
         job_type: "{{ __controller_template_item.job_type | default('run') }}"
         inventory: "{{ __controller_template_item.inventory.name | default(__controller_template_item.inventory | default(omit, true)) }}"
         organization: "{{ __controller_template_item.organization.name | default(__controller_template_item.organization | default(('' if controller_configuration_job_templates_enforce_defaults else omit), true)) }}"
@@ -74,12 +73,12 @@
         notification_templates_error: "{{ __controller_template_item.notification_templates_error if __controller_template_item.notification_templates_error is defined else (__controller_template_item.related.notification_templates_error | map(attribute='name') | list if __controller_template_item.related.notification_templates_error is defined else ([] if controller_configuration_job_templates_enforce_defaults else omit)) }}"
 
         # Role Standard Options
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ job_templates if job_templates is defined else controller_templates }}"
       loop_control:
         loop_var: __controller_template_item
@@ -131,25 +130,4 @@
         loop_var: __job_templates_job_async_result_item
         label: "Cleaning up job results file: {{ __job_templates_job_async_result_item.results_file | default('Unknown') }}"
 
-- name: Add roles to job templates
-  ansible.builtin.include_role:
-    name: infra.aap_configuration.controller_roles
-  when: aap_configuration_apply_object_roles
-  vars:
-    controller_roles: "{{ _controller_roles | from_yaml | default([], true) | list }}"
-    _item_list: "{{ job_templates if job_templates is defined else controller_templates }}"
-    _failed_items: "{{ aap_configuration_role_errors['controller_job_templates_errors'] | default([]) | map(attribute='name') | list }}"
-    _controller_roles: |
-      {% for _item in _item_list %}
-      {% if (_item.roles is defined) and ((_item.state | default(platform_state | default('present'))) != 'absent') and (_item.name not in _failed_items) %}
-      {% for _role in _item.roles.keys() %}
-      - role: "{{ _role }}"
-        job_templates:
-          - "{{ _item.new_name | default(_item.name) }}"
-        lookup_organization: {{ _item.organization.name | default(_item.organization) | default(omit) | to_json }}
-        teams: {{ _item.roles[_role].teams | default(omit) }}
-        users: {{ _item.roles[_role].users | default(omit) }}
-      {% endfor %}
-      {% endif %}
-      {% endfor %}
 ...

@@ -6,7 +6,7 @@
   no_log: "{{ eda_configuration_decision_environments_secure_logging }}"
   block:
     - name: Managing EDA Controller Decision Environments
-      ansible.eda.decision_environment:
+      ansible.platform.decision_environment:
         name: "{{ __de_item.name }}"
         new_name: "{{ __de_item.new_name | default(omit) }}"
         description: "{{ __de_item.description | default(omit) }}"
@@ -15,12 +15,12 @@
         organization_name: "{{ __de_item.organization | default(omit) }}"
         pull_policy: "{{ __de_item.pull_policy | default(omit) }}"
         state: "{{ __de_item.state | default(platform_state | default('present')) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ eda_decision_environments }}"
       loop_control:
         loop_var: __de_item

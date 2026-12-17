@@ -9,8 +9,7 @@
         role_definition: "{{ __gateway_role_user_assignments_item.role_definition | mandatory }}"
         user: "{{ __gateway_role_user_assignments_item.user | default(omit) }}"
         user_ansible_id: "{{ __gateway_role_user_assignments_item.user_ansible_id | default(omit) }}"
-        object_id: "{{ __gateway_role_user_assignments_item.object_id | default(omit) }}"
-        object_ids: "{{ __gateway_role_user_assignments_item.object_ids | default(omit) }}"
+        object_ids: "{{ __gateway_role_user_assignments_item.object_ids | default(([__gateway_role_user_assignments_item.object_id] if __gateway_role_user_assignments_item.object_id is defined else omit), true) }}"
         object_ansible_id: "{{ __gateway_role_user_assignments_item.object_ansible_id | default(omit) }}"
         state: "{{ __gateway_role_user_assignments_item.state | default(platform_state | default(omit, true)) }}"
 

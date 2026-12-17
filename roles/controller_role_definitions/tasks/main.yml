@@ -5,7 +5,7 @@
   no_log: "{{ controller_role_definitions_secure_logging }}"
   block:
     - name: Role definitions | Configuration
-      ansible.controller.role_definition:
+      ansible.platform.role_definition:
         name: "{{ __controller_role_definitions_item.name | mandatory }}"
         new_name: "{{ __controller_role_definitions_item.new_name | default(omit, true) }}"
         description: "{{ __controller_role_definitions_item.description | default(('' if controller_role_definitions_enforce_defaults else omit), true) }}"
@@ -14,12 +14,12 @@
         state: "{{ __controller_role_definitions_item.state | default(platform_state | default(omit, true)) }}"
 
         # Role Standard Options
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ controller_role_definitions }}"
       loop_control:
         loop_var: __controller_role_definitions_item

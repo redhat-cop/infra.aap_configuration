@@ -183,7 +183,7 @@ GitHub Actions workflows in `.github/workflows/`:
 
 ## Important Notes
 
-- The `ansible.controller` collection uses `controller_*` parameter names for auth (`controller_host`, `controller_username`, etc.), while `ansible.platform` uses `gateway_*` names
+- Controller, EDA and Gateway roles all call `ansible.platform` modules (`ansible.platform.<module>`, with `controller_`/`eda_` prefixed module names where the name would collide, e.g. `controller_credential`, `eda_project`) and use `gateway_*` names for auth. Hub roles still use `ansible.hub`
 - Gateway roles (`gateway_*`) manage platform-level resources that span controller/hub/eda
 - Organizations and teams are managed via `gateway_organizations`/`gateway_teams` roles even when dispatched from the controller dispatcher list
 - The `ansible-lint` config runs in offline mode (`offline: true`)

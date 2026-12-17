@@ -6,7 +6,7 @@ An Ansible Role to add Organizations on Ansible Automation gateway.
 
 ## Requirements
 
-This role requires both `ansible.platform` and `ansible.controller` collections. Note that the `awx.awx` collection will not work with this role. See the `controller_organizations` role for the AWX/Controller only implementation.
+This role requires the `ansible.platform` collection.
 
 ## Variables
 
@@ -83,7 +83,6 @@ Options for the `aap_organizations` variable:
 | `name`                               | N/A             | yes        | str    | The name of the resource                                                           |
 | `new_name`                           | N/A             | no         | str    | Setting this option will change the existing name (looked up via the name field)   |
 | `description`                        | N/A             | no         | str    | Description of the organization                                                    |
-| `custom_virtualenv`                  | N/A             | no         | str    | Local absolute file path containing a custom Python virtualenv to use.             |
 | `max_hosts`                          | N/A             | no         | int    | The max hosts allowed in this organization.                                        |
 | `instance_groups`                    | N/A             | no         | list   | list of Instance Groups for this Organization to run on.                           |
 | `galaxy_credentials`                 | N/A             | no         | list   | The credentials to use with private automation hub.                                |

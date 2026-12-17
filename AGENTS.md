@@ -41,8 +41,7 @@ See `docs/STANDARDS.md` for the full async + check mode requirements.
 
 ### Authentication Parameters
 
-- Controller roles (`controller_*`) must use: `controller_host`, `controller_username`, `controller_password`, `controller_oauthtoken`, `request_timeout`, `validate_certs`
-- Gateway roles (`gateway_*`) must use: `gateway_hostname`, `gateway_username`, `gateway_password`, `gateway_token`, `gateway_request_timeout`, `gateway_validate_certs`
+- Controller, EDA and Gateway roles (`controller_*`, `eda_*`, `gateway_*`) all call `ansible.platform` modules and must use: `gateway_hostname`, `gateway_username`, `gateway_password`, `gateway_token`, `gateway_request_timeout`, `gateway_validate_certs`
 - All auth params should use `aap_hostname`, `aap_username`, `aap_password`, `aap_token` variables with `default(omit, true)` fallbacks
 
 ### Dispatch Integration

@@ -1,7 +1,7 @@
 ---
 # Launch Controller Job
 - name: Bulk Launch Controller Jobs
-  ansible.controller.bulk_job_launch:
+  ansible.platform.bulk_job_launch:
     jobs: "{{ __bulk_job_launch_item.jobs | mandatory }}"
     name: "{{ __bulk_job_launch_item.name | default(omit, true) }}"
     description: "{{ __bulk_job_launch_item.description | default(omit, true) }}"
@@ -16,12 +16,12 @@
     interval: "{{ __bulk_job_launch_item.interval | default(omit) }}"
 
     # Role Standard Options
-    controller_username: "{{ aap_username | default(omit, true) }}"
-    controller_password: "{{ aap_password | default(omit, true) }}"
-    controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-    request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-    controller_host: "{{ aap_hostname | default(omit, true) }}"
-    validate_certs: "{{ aap_validate_certs | default(omit) }}"
+    gateway_username: "{{ aap_username | default(omit, true) }}"
+    gateway_password: "{{ aap_password | default(omit, true) }}"
+    gateway_token: "{{ aap_token | default(omit, true) }}"
+    gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+    gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+    gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
   loop: "{{ controller_bulk_launch_jobs }}"
   loop_control:
     loop_var: __bulk_job_launch_item

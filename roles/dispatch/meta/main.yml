@@ -40,10 +40,7 @@ galaxy_info:
 
 collections:
   - ansible.platform
-  - ansible.controller
   - ansible.hub
-  - ansible.eda
-  - awx.awx
 
 dependencies:
   - role: global_vars

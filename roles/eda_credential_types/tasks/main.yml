@@ -6,7 +6,7 @@
   no_log: "{{ eda_configuration_credential_types_secure_logging }}"
   block:
     - name: Managing EDA Controller Credential Types
-      ansible.eda.credential_type:
+      ansible.platform.eda_credential_type:
         name: "{{ __credential_type_item.name }}"
         new_name: "{{ __credential_type_item.new_name | default(omit) }}"
         description: "{{ __credential_type_item.description | default(omit) }}"
@@ -15,12 +15,12 @@
           {{ __credential_type_item.injectors | to_json | replace('{  {', '{{') | replace('{  %', '{%') | from_json
              if __credential_type_item.injectors is defined else omit }}
         state: "{{ __credential_type_item.state | default(platform_state | default('present')) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ eda_credential_types }}"
       loop_control:
         loop_var: __credential_type_item

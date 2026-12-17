@@ -80,7 +80,7 @@ These settings pause between items. If the first or only activation fails while 
 |`organization`|""|no|str|The name of the organization.|
 |`eda_credentials`|""|no|list|A list of IDs for EDA credentials used by the rulebook activation.|
 |`k8s_service_name`|""|no|str|The name of the Kubernetes service associated with this rulebook activation.|
-|`swap_single_source`|"true"|no|bool|Allow swapping of single sources in a rulebook without name match.|
+|`swap_single_source`|"true"|no|bool|Not supported by `ansible.platform`; this option is ignored.|
 |`event_streams`|""|no|list|A list of dicts defining event streams for this rulebook activation. Each dict requires `event_stream` (str, the event stream name) and one of `source_name` (str) or `source_index` (int) to identify the source. `source_name` and `source_index` are mutually exclusive. See the YAML example below.|
 |`log_level`|""|no|str|Allow setting the desired log level. Choices: ["debug", "info", "error"].|
 |`enable_persistence`|`false`|no|bool|Enable event persistence for this activation.|

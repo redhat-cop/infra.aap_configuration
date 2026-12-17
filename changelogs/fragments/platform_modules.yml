@@ -1,0 +1,13 @@
+---
+major_changes:
+  - controller_* and eda_* roles - Repoint every role from the ``ansible.controller`` and ``ansible.eda`` modules to the equivalent ``ansible.platform`` modules (for example ``ansible.platform.controller_credential``, ``ansible.platform.eda_project``), and pass authentication through the ``gateway_*`` module parameters. ``ansible.controller`` and ``ansible.eda`` are no longer collection dependencies.
+breaking_changes:
+  - controller_organizations, controller_projects, controller_job_templates, controller_inventory_sources, gateway_organizations - The ``custom_virtualenv`` option is not supported by ``ansible.platform`` and is no longer passed to the module.
+  - controller_users - The ``new_username``, ``organization`` and ``is_system_auditor`` options are not supported by ``ansible.platform.user`` and are no longer passed to the module.
+  - eda_users - The ``new_username`` and ``roles`` options are not supported by ``ansible.platform.user`` and are no longer passed to the module.
+  - eda_rulebook_activations - The ``swap_single_source`` option is not supported by ``ansible.platform.rulebook_activation`` and is no longer passed to the module.
+  - controller_roles - The role is removed because ``ansible.controller.role`` has no ``ansible.platform`` equivalent. Use ``controller_role_definitions``, ``controller_role_user_assignments`` and ``controller_role_team_assignments`` (or the ``gateway_*`` equivalents). The per-object ``roles`` option and ``aap_configuration_apply_object_roles`` are removed from controller_credentials, controller_instance_groups, controller_inventories, controller_job_templates, controller_projects and controller_workflow_job_templates.
+  - gateway_users - The ``is_platform_auditor``, ``organizations``, ``authenticators`` and ``authenticator_uid`` options are not supported by ``ansible.platform.user`` and are no longer passed to the module. Use ``associated_authenticators`` for authenticator association and the role assignment roles with the ``Platform Auditor`` role definition for auditors.
+bugfixes:
+  - controller_role_user_assignments, gateway_role_user_assignments - Pass ``object_ids`` to ``ansible.platform.role_user_assignment``; a legacy single ``object_id`` is converted to a one-item ``object_ids`` list.
+...

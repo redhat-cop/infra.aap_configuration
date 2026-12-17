@@ -5,7 +5,7 @@
   no_log: "{{ controller_configuration_credentials_secure_logging }}"
   block:
     - name: Managing Credentials
-      ansible.controller.credential:
+      ansible.platform.controller_credential:
         name: "{{ __controller_credentials_item.name | mandatory }}"
         new_name: "{{ __controller_credentials_item.new_name | default(omit, true) }}"
         copy_from: "{{ __controller_credentials_item.copy_from | default(omit, true) }}"
@@ -19,12 +19,12 @@
         state: "{{ __controller_credentials_item.state | default(platform_state | default('present')) }}"
 
         # Role specific options
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ credentials if credentials is defined else controller_credentials }}"
       loop_control:
         loop_var: __controller_credentials_item
@@ -76,25 +76,4 @@
         loop_var: __credentials_job_async_results_item
         label: "Cleaning up job results file: {{ __credentials_job_async_results_item.results_file | default('Unknown') }}"
 
-- name: Add roles to credentials
-  ansible.builtin.include_role:
-    name: infra.aap_configuration.controller_roles
-  when: aap_configuration_apply_object_roles
-  vars:
-    controller_roles: "{{ _controller_roles | from_yaml | default([], true) | list }}"
-    _item_list: "{{ credentials if credentials is defined else controller_credentials }}"
-    _failed_items: "{{ aap_configuration_role_errors['controller_credentials_errors'] | default([]) | map(attribute='name') | list }}"
-    _controller_roles: |
-      {% for _item in _item_list %}
-      {% if (_item.roles is defined) and ((_item.state | default(platform_state | default('present'))) != 'absent') and (_item.name not in _failed_items) %}
-      {% for _role in _item.roles.keys() %}
-      - role: "{{ _role }}"
-        credentials:
-          - "{{ _item.new_name | default(_item.name) }}"
-        lookup_organization: {{ _item.organization.name | default(_item.organization) | default(omit) | to_json }}
-        teams: {{ _item.roles[_role].teams | default(omit) }}
-        users: {{ _item.roles[_role].users | default(omit) }}
-      {% endfor %}
-      {% endif %}
-      {% endfor %}
 ...

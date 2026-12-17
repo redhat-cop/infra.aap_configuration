@@ -5,7 +5,7 @@
   no_log: "{{ controller_configuration_notifications_secure_logging }}"
   block:
     - name: Managing Controller Notifications
-      ansible.controller.notification_template:
+      ansible.platform.notification_template:
         name: "{{ __controller_notification_item.name | mandatory }}"
         new_name: "{{ __controller_notification_item.new_name | default(omit, true) }}"
         copy_from: "{{ __controller_notification_item.copy_from | default(omit, true) }}"
@@ -17,12 +17,12 @@
         state: "{{ __controller_notification_item.state | default(platform_state | default('present')) }}"
 
         # Role Standard Options
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ notification_templates if notification_templates is defined else controller_notifications }}"
       loop_control:
         loop_var: __controller_notification_item
