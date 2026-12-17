@@ -1,0 +1,81 @@
+---
+- name: Manage Gateway UI Plugin Routes Block
+  vars:
+    ansible_async_dir: "{{ aap_configuration_async_dir }}"
+  no_log: "{{ gateway_ui_plugin_routes_secure_logging }}"
+  block:
+    - name: UI Plugin Routes | Configuration
+      ansible.platform.ui_plugin_route:
+        name: "{{ __gateway_ui_plugin_routes_item.name | mandatory }}"
+        new_name: "{{ __gateway_ui_plugin_routes_item.new_name | default(omit) }}"
+        description: "{{ __gateway_ui_plugin_routes_item.description | default(omit) }}"
+        ui_plugin_path: "{{ __gateway_ui_plugin_routes_item.ui_plugin_path | default(omit) }}"
+        http_port: "{{ __gateway_ui_plugin_routes_item.http_port | default(omit) }}"
+        service_cluster: "{{ __gateway_ui_plugin_routes_item.service_cluster | default(omit) }}"
+        is_service_https: "{{ __gateway_ui_plugin_routes_item.is_service_https | default(omit) }}"
+        service_port: "{{ __gateway_ui_plugin_routes_item.service_port | default(omit) }}"
+        node_tags: "{{ __gateway_ui_plugin_routes_item.node_tags | default(omit) }}"
+        order: "{{ __gateway_ui_plugin_routes_item.order | default(omit) }}"
+        request_timeout_seconds: "{{ __gateway_ui_plugin_routes_item.request_timeout_seconds | default(omit) }}"
+        idle_timeout_seconds: "{{ __gateway_ui_plugin_routes_item.idle_timeout_seconds | default(omit) }}"
+        state: "{{ __gateway_ui_plugin_routes_item.state | default(platform_state | default(omit, true)) }}"
+
+        # Role Standard Options
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
+      loop: "{{ gateway_ui_plugin_routes | default(ui_plugin_routes) }}"
+      loop_control:
+        loop_var: __gateway_ui_plugin_routes_item
+        label: "{{ __operation.verb }} AAP Platform UI Plugin Routes {{ __gateway_ui_plugin_routes_item.name }}"
+        pause: "{{ gateway_ui_plugin_routes_loop_delay }}"
+      async: "{{ ansible_check_mode | ternary(0, 1000) }}"
+      poll: 0
+      register: __gateway_ui_plugin_routes_job_async
+      changed_when: (__gateway_ui_plugin_routes_job_async.changed if (ansible_check_mode or __gateway_ui_plugin_routes_job_async.ansible_job_id is not defined) else false)
+      vars:
+        __operation: "{{ operation_translate[__gateway_ui_plugin_routes_item.state | default(platform_state) | default('present')] }}"
+
+    - name: Flag for errors (check mode only)
+      ansible.builtin.set_fact:
+        error_flag: true
+      when: ansible_check_mode and __gateway_ui_plugin_routes_job_async.failed is defined and __gateway_ui_plugin_routes_job_async.failed
+
+    - name: UI Plugin Routes | Wait for finish the configuration
+      when:
+        - not ansible_check_mode
+        - __gateway_ui_plugin_routes_job_async_results_item.ansible_job_id is defined
+      ansible.builtin.include_role:
+        name: infra.aap_configuration.collect_async_status
+      loop: "{{ range(__gateway_ui_plugin_routes_job_async.results | length) | list }}"
+      loop_control:
+        loop_var: __gateway_ui_plugin_routes_wait_index
+        label: "{{ __operation.verb }} AAP Platform UI Plugin Routes {{ __gateway_ui_plugin_routes_job_async_results_item.__gateway_ui_plugin_routes_item.name }} | Wait for finish the
+          UI Plugin Routes {{ __operation.action }}"
+      vars:
+        __gateway_ui_plugin_routes_job_async_results_item: "{{ __gateway_ui_plugin_routes_job_async.results[__gateway_ui_plugin_routes_wait_index] }}"
+        cas_secure_logging: "{{ gateway_ui_plugin_routes_secure_logging }}"
+        cas_async_delay: "{{ gateway_ui_plugin_routes_async_delay }}"
+        cas_async_retries: "{{ gateway_ui_plugin_routes_async_retries }}"
+        cas_job_async_results_item: "{{ __gateway_ui_plugin_routes_job_async_results_item }}"
+        cas_register_subvar: gateway_ui_plugin_routes
+        cas_error_list_var_name: "gateway_ui_plugin_routes_errors"
+        __operation: "{{ operation_translate[__gateway_ui_plugin_routes_job_async_results_item.__gateway_ui_plugin_routes_item.state | default(platform_state) | default('present')] }}"
+        cas_object_label: "{{ __operation.verb }} AAP Platform UI Plugin Routes {{ __gateway_ui_plugin_routes_job_async_results_item.__gateway_ui_plugin_routes_item.name }} | Wait for finish the UI Plugin Routes {{ __operation.action }}"
+
+  always:
+    - name: Cleanup async results files
+      when:
+        - not ansible_check_mode
+        - __gateway_ui_plugin_routes_job_async_results_item.ansible_job_id is defined
+      ansible.builtin.async_status:
+        jid: "{{ __gateway_ui_plugin_routes_job_async_results_item.ansible_job_id }}"
+        mode: cleanup
+      loop: "{{ __gateway_ui_plugin_routes_job_async.results }}"
+      loop_control:
+        loop_var: __gateway_ui_plugin_routes_job_async_results_item
+        label: "Cleaning up job results file: {{ __gateway_ui_plugin_routes_job_async_results_item.results_file | default('Unknown') }}"
+...

@@ -1,0 +1,26 @@
+---
+
+# These are the default variables common to most gw_conf roles
+# You shouldn't need to define them again and again but they should be defined
+# aap_hostname: "{{ inventory_hostname }}"
+# gateway_token: ""
+# aap_validate_certs: false
+
+# These are the default variables specific to the service_types role
+
+# a list of dictionaries describing the service types
+service_types: []
+# possible fields:
+#  - name
+#  - new_name
+#  - ping_url
+#  - login_path
+#  - logout_path
+#  - service_index_path
+#  - state
+gateway_service_types_secure_logging: "{{ aap_configuration_secure_logging | default('false') }}"
+gateway_service_types_async_retries: "{{ aap_configuration_async_retries | default(50) }}"
+gateway_service_types_async_delay: "{{ aap_configuration_async_delay | default(1) }}"
+gateway_service_types_loop_delay: "{{ aap_configuration_loop_delay | default(0) }}"
+aap_configuration_async_dir:
+...

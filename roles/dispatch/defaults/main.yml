@@ -37,11 +37,26 @@ gateway_configuration_dispatcher_roles:
     tags:
       - applications
       - gateway_applications
+  - role: gateway_ca_certificates
+    var: gateway_ca_certificates
+    tags:
+      - ca_certificates
+      - gateway_ca_certificates
+  - role: gateway_feature_flags
+    var: gateway_feature_flags
+    tags:
+      - feature_flags
+      - gateway_feature_flags
   - role: gateway_http_ports
     var: gateway_http_ports
     tags:
       - http_ports
       - gateway_http_ports
+  - role: gateway_service_types
+    var: gateway_service_types
+    tags:
+      - service_types
+      - gateway_service_types
   - role: gateway_service_clusters
     var: gateway_service_clusters
     tags:
@@ -87,6 +102,11 @@ gateway_configuration_dispatcher_roles:
     tags:
       - routes
       - gateway_routes
+  - role: gateway_ui_plugin_routes
+    var: gateway_ui_plugin_routes
+    tags:
+      - ui_plugin_routes
+      - gateway_ui_plugin_routes
 
 hub_configuration_dispatcher_roles:
   - role: hub_namespace
