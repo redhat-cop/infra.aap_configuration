@@ -138,6 +138,25 @@ When `aap_configuration_autocreate_labels` is set to `true`, labels referenced o
 |`notification_templates_error`|""|no|list|The notifications on error to use for this organization in a list. Set to `[]` to remove all. Omitting this key leaves existing notifications unchanged.|
 |`state`|`present`|no|str|Desired state of the resource.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
+|`roles`|""|no|obj|Controller roles to apply to the job template. See roles section below for how to apply.|
+
+#### Applying roles to users or teams
+
+You can apply roles to users or teams using the `roles` field. This is applied as a dictionary as follows:
+
+```yaml
+- name: my_jt
+  roles:
+    execute:
+      teams:
+        - myteam1
+        - myteam2
+    admin:
+      users:
+        - sysadmin1
+```
+
+This functionality can be disabled by setting `aap_configuration_apply_object_roles` as `false`.
 
 ### Surveys
 

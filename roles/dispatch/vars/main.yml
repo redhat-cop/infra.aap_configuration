@@ -48,6 +48,7 @@ aap_configuration_all_vars:
   - controller_templates
   - controller_workflows
   - controller_schedules
+  - controller_roles
   - controller_launch_jobs
   - controller_workflow_launch_jobs
   - eda_credential_types

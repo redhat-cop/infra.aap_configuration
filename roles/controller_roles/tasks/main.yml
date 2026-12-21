@@ -1,0 +1,109 @@
+---
+- name: Managing Roles | Report legacy roles without a role definition
+  ansible.builtin.debug:
+    msg: "{{ __controller_roles_assignments | selectattr('skip_reason') | map(attribute='skip_reason') | unique | list }}"
+  when: __controller_roles_assignments | selectattr('skip_reason') | list | length > 0
+
+- name: Manage Controller Role Based Access Entries Block
+  vars:
+    ansible_async_dir: "{{ aap_configuration_async_dir }}"
+  no_log: "{{ controller_configuration_role_secure_logging }}"
+  block:
+    - name: Managing Role Based Access Entries for Users on Controller
+      ansible.platform.role_user_assignment:
+        role_definition: "{{ __controller_roles_item.role_definition | mandatory }}"
+        user: "{{ __controller_roles_item.principal | mandatory }}"
+        object_name: "{{ __controller_roles_item.object_name | mandatory }}"
+        object_type: "{{ __controller_roles_item.object_type | mandatory }}"
+        organization: "{{ __controller_roles_item.organization | default(omit, true) }}"
+        state: "{{ __controller_roles_item.state }}"
+
+        # Role Standard Options
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
+      loop: "{{ __controller_roles_assignments | rejectattr('skip_reason') | selectattr('principal_type', 'equalto', 'user') | list }}"
+      loop_control:
+        loop_var: __controller_roles_item
+        label: "{{ __operation.verb }} Role Based Access Entry on Controller {{ __controller_roles_item.role_definition }} for user {{ __controller_roles_item.principal }}"
+        pause: "{{ controller_configuration_role_loop_delay }}"
+      async: "{{ ansible_check_mode | ternary(0, 1000) }}"
+      poll: 0
+      register: __controller_roles_user_job_async
+      changed_when: (__controller_roles_user_job_async.changed if (ansible_check_mode or __controller_roles_user_job_async.ansible_job_id is not defined) else false)
+      vars:
+        __operation: "{{ operation_translate[__controller_roles_item.state] }}"
+
+    - name: Managing Role Based Access Entries for Teams on Controller
+      ansible.platform.role_team_assignment:
+        role_definition: "{{ __controller_roles_item.role_definition | mandatory }}"
+        team: "{{ __controller_roles_item.principal | mandatory }}"
+        assignment_objects:
+          - "{{ {'name': __controller_roles_item.object_name, 'type': __controller_roles_item.object_type}
+            | combine({'organization': __controller_roles_item.organization} if __controller_roles_item.organization else {}) }}"
+        state: "{{ __controller_roles_item.state }}"
+
+        # Role Standard Options
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
+      loop: "{{ __controller_roles_assignments | rejectattr('skip_reason') | selectattr('principal_type', 'equalto', 'team') | list }}"
+      loop_control:
+        loop_var: __controller_roles_item
+        label: "{{ __operation.verb }} Role Based Access Entry on Controller {{ __controller_roles_item.role_definition }} for team {{ __controller_roles_item.principal }}"
+        pause: "{{ controller_configuration_role_loop_delay }}"
+      async: "{{ ansible_check_mode | ternary(0, 1000) }}"
+      poll: 0
+      register: __controller_roles_team_job_async
+      changed_when: (__controller_roles_team_job_async.changed if (ansible_check_mode or __controller_roles_team_job_async.ansible_job_id is not defined) else false)
+      vars:
+        __operation: "{{ operation_translate[__controller_roles_item.state] }}"
+
+    - name: Flag for errors (check mode only)
+      ansible.builtin.set_fact:
+        error_flag: true
+      when: >-
+        ansible_check_mode and
+        ((__controller_roles_user_job_async.failed | default(false)) or (__controller_roles_team_job_async.failed | default(false)))
+
+    - name: Managing Roles | Wait for finish the Roles management
+      when:
+        - not ansible_check_mode
+        - __controller_roles_job_async_results_item.ansible_job_id is defined
+      ansible.builtin.include_role:
+        name: infra.aap_configuration.collect_async_status
+      loop: "{{ range(__controller_roles_job_async_results | length) | list }}"
+      loop_control:
+        loop_var: __controller_roles_wait_index
+        label: "{{ __operation.verb }} Role {{ __controller_roles_job_async_results_item.__controller_roles_item.role_definition }} | Wait for finish the Roles {{ __operation.action }}"
+      vars:
+        __controller_roles_job_async_results: "{{ __controller_roles_user_job_async.results | default([]) + __controller_roles_team_job_async.results | default([]) }}"
+        __controller_roles_job_async_results_item: "{{ __controller_roles_job_async_results[__controller_roles_wait_index] }}"
+        cas_secure_logging: "{{ controller_configuration_role_secure_logging }}"
+        cas_async_delay: "{{ controller_configuration_role_async_delay }}"
+        cas_async_retries: "{{ controller_configuration_role_async_retries }}"
+        cas_job_async_results_item: "{{ __controller_roles_job_async_results_item }}"
+        cas_register_subvar: controller_roles
+        cas_error_list_var_name: "controller_roles_errors"
+        __operation: "{{ operation_translate[__controller_roles_job_async_results_item.__controller_roles_item.state] }}"
+        cas_object_label: "{{ __operation.verb }} Role {{ __controller_roles_job_async_results_item.__controller_roles_item.role_definition }} | Wait for finish the Roles {{ __operation.action }}"
+
+  always:
+    - name: Cleanup async results files
+      when:
+        - not ansible_check_mode
+        - __controller_roles_job_async_results_item.ansible_job_id is defined
+      ansible.builtin.async_status:
+        jid: "{{ __controller_roles_job_async_results_item.ansible_job_id }}"
+        mode: cleanup
+      loop: "{{ __controller_roles_user_job_async.results | default([]) + __controller_roles_team_job_async.results | default([]) }}"
+      loop_control:
+        loop_var: __controller_roles_job_async_results_item
+        label: "Cleaning up job results file: {{ __controller_roles_job_async_results_item.results_file | default('Unknown') }}"
+...

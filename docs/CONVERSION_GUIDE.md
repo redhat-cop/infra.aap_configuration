@@ -121,6 +121,7 @@ controller_configuration vars:
 - controller_templates
 - controller_workflows
 - controller_schedules
+- controller_roles
 - controller_launch_jobs
 - controller_workflow_launch_jobs
 - aap_user_accounts <- controller_user_accounts

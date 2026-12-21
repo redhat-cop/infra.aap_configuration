@@ -86,6 +86,25 @@ This also speeds up the overall role.
 |`state`|`present`|no|Desired state of the resource.|
 |`register`|""|no|Variable to set based on the result of the object creation/modification|
 |`update_secrets`|true|no|true will always change password if user specifies password, even if API gives $encrypted$ for password. false will only set the password if other values change too.|
+|`roles`|""|no|Controller roles to apply to the credential. See roles section below for how to apply.|
+
+#### Applying roles to users or teams
+
+You can apply roles to users or teams using the `roles` field. This is applied as a dictionary as follows:
+
+```yaml
+- name: my_credential
+  roles:
+    use:
+      teams:
+        - myteam1
+        - myteam2
+    admin:
+      users:
+        - sysadmin1
+```
+
+This functionality can be disabled by setting `aap_configuration_apply_object_roles` as `false`.
 
 ### Credential types
 
