@@ -1,0 +1,5 @@
+---
+bugfixes:
+  - fixing the documented async timeout variable for the `hub_ee_registry_sync` role to `hub_configuration_ee_registry_sync_async_timeout`
+  - fixing the documented default value of `aap_configuration_loop_delay` for the `hub_ee_registry_sync` role to `0`
+...
