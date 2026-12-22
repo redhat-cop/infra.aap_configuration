@@ -2,10 +2,12 @@
 controller_roles:
   - user: admin
     job_template: Demo Job Template
+    lookup_organization: Default
     roles:
-      - read
+      - admin
       - execute
   - inventory: Demo Inventory
+    lookup_organization: Default
     user: admin
-    role: read
+    role: use
 ...

@@ -6,7 +6,7 @@
   no_log: "{{ eda_configuration_credentials_secure_logging }}"
   block:
     - name: Managing EDA Controller Credentials
-      ansible.eda.credential:
+      ansible.platform.eda_credential:
         name: "{{ __credential_item.name }}"
         new_name: "{{ __credential_item.new_name | default(omit) }}"
         description: "{{ __credential_item.description | default(omit) }}"
@@ -14,12 +14,12 @@
         credential_type_name: "{{ __credential_item.credential_type | mandatory }}"
         inputs: "{{ __credential_item.inputs | default(({} if (__credential_item.state | default(platform_state | default('present'))) == 'present' else omit)) }}"
         state: "{{ __credential_item.state | default(platform_state | default('present')) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ eda_credentials }}"
       loop_control:
         loop_var: __credential_item
@@ -28,7 +28,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __credentials_job_async
-      changed_when: (__credentials_job_async.changed if ansible_check_mode else false)
+      changed_when: (__credentials_job_async.changed if (ansible_check_mode or __credentials_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__credentials_job_async.state | default(platform_state) | default('present')] }}"
 

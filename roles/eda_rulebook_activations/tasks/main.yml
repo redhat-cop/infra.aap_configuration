@@ -6,16 +6,16 @@
   no_log: "{{ eda_configuration_rulebook_activations_secure_logging }}"
   block:
     - name: Stop EDA Controller rulebook activation for forced restart
-      ansible.eda.rulebook_activation:
+      ansible.platform.rulebook_activation:
         name: "{{ __ra_stop_item.name }}"
         organization: "{{ __ra_stop_item.organization | default(omit) }}"
         state: disabled
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ eda_rulebook_activations }}"
       loop_control:
         loop_var: __ra_stop_item
@@ -25,7 +25,7 @@
         - (__ra_stop_item.state | default(platform_state | default('present'))) not in ['absent']
 
     - name: Managing EDA Controller Rulebook Activations
-      ansible.eda.rulebook_activation:
+      ansible.platform.rulebook_activation:
         name: "{{ __ra_item.name }}"
         new_name: "{{ __ra_item.new_name | default(omit) }}"
         description: "{{ __ra_item.description | default(omit) }}"
@@ -40,18 +40,17 @@
         organization: "{{ __ra_item.organization | default(omit) }}"
         eda_credentials: "{{ __ra_item.eda_credentials | default(omit) }}"
         k8s_service_name: "{{ __ra_item.k8s_service_name | default(omit) }}"
-        swap_single_source: "{{ __ra_item.swap_single_source | default(omit) }}"
         event_streams: "{{ __ra_item.event_streams | default(omit) }}"
         log_level: "{{ __ra_item.log_level | default(omit) }}"
         enable_persistence: "{{ __ra_item.enable_persistence | default(omit) }}"
         rule_engine_credential_id: "{{ __ra_item.rule_engine_credential_id | default(omit) }}"
         state: "{{ __ra_item.state | default(platform_state | default('present')) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ eda_rulebook_activations }}"
       loop_control:
         loop_var: __ra_item
@@ -60,7 +59,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __rulebook_activations_job_async
-      changed_when: (__rulebook_activations_job_async.changed if ansible_check_mode else false)
+      changed_when: (__rulebook_activations_job_async.changed if (ansible_check_mode or __rulebook_activations_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__ra_item.state | default(platform_state) | default('present')] }}"
 
@@ -92,16 +91,16 @@
         cas_object_label: "{{ __operation.verb }} rulebook activation {{ __rulebook_activations_job_async_result_item.__ra_item.name }} | Wait for finish the rulebook activation {{ __operation.action }}"
 
     - name: Start EDA Controller rulebook activation after forced restart
-      ansible.eda.rulebook_activation:
+      ansible.platform.rulebook_activation:
         name: "{{ __ra_start_item.name }}"
         organization: "{{ __ra_start_item.organization | default(omit) }}"
         state: enabled
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ eda_rulebook_activations }}"
       loop_control:
         loop_var: __ra_start_item

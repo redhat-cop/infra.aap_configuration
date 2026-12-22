@@ -34,11 +34,6 @@ argument_specs:
         #     required: false
         #     type: bool
         #     description: Whether the user is a superuser
-        #   is_platform_auditor:
-        #     default: false
-        #     required: false
-        #     type: bool
-        #     description: Whether the user is a platform auditor
         #   update_secrets:
         #     default: true
         #     required: false
@@ -46,18 +41,10 @@ argument_specs:
         #     description: >
         #       true will always change password if user specifies password, even if API gives $encrypted$ for password.
         #       false will only set the password if other values change too.
-        #   organization:
+        #   associated_authenticators:
         #     required: false
-        #     type: str
-        #     description: Organization this user belongs to.
-        #   authenticators:
-        #     required: false
-        #     type: list
-        #     description: Authenticators this user is associated with
-        #   authenticator_uid:
-        #     required: false
-        #     type: str
-        #     description: The uid associated with the users authenticators
+        #     type: dict
+        #     description: Map of authenticator ID to user attributes (uid, and optionally email) for that authenticator.
         #   state:
         #     default: "{{ platform_state | default('present') }}"
         #     required: false

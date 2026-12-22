@@ -26,7 +26,7 @@
         - __workflow_loop_item.simplified_workflow_nodes is defined
 
     - name: Managing Workflows
-      ansible.controller.workflow_job_template:
+      ansible.platform.workflow_job_template:
         name: "{{ __workflow_loop_item.name | mandatory }}"
         new_name: "{{ __workflow_loop_item.new_name | default(omit, true) }}"
         copy_from: "{{ __workflow_loop_item.copy_from | default(omit, true) }}"
@@ -60,12 +60,12 @@
         notification_templates_approvals: "{{ __workflow_loop_item.notification_templates_approvals if __workflow_loop_item.notification_templates_approvals is defined else (__workflow_loop_item.related.notification_templates_approvals | map(attribute='name') | list if __workflow_loop_item.related.notification_templates_approvals is defined else ([] if controller_configuration_workflows_enforce_defaults else omit)) }}"
 
         # Role Standard Options
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ workflow_job_templates if workflow_job_templates is defined else controller_workflows }}"
       loop_control:
         loop_var: __workflow_loop_item
@@ -73,7 +73,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __workflows_job_async
-      changed_when: (__workflows_job_async.changed if ansible_check_mode else false)
+      changed_when: (__workflows_job_async.changed if (ansible_check_mode or __workflows_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__workflow_loop_item.state | default(platform_state) | default('present')] }}"
 
@@ -129,24 +129,24 @@
         loop_var: __workflows_job_async_results_item
         label: "Cleaning up job results file: {{ __workflows_job_async_results_item.results_file | default('Unknown') }}"
 
-- name: Add roles to job templates
+- name: Add roles to workflow job templates
   ansible.builtin.include_role:
     name: infra.aap_configuration.controller_roles
   when: aap_configuration_apply_object_roles
   vars:
     controller_roles: "{{ _controller_roles | from_yaml | default([], true) | list }}"
-    _item_list: "{{ workflow_job_templates if workflow_job_templates is defined else controller_workflows }}"
+    _item_list: "{{ controller_workflows | default(workflow_job_templates) }}"
     _failed_items: "{{ aap_configuration_role_errors['controller_workflows_errors'] | default([]) | map(attribute='name') | list }}"
     _controller_roles: |
       {% for _item in _item_list %}
       {% if (_item.roles is defined) and ((_item.state | default(platform_state | default('present'))) != 'absent') and (_item.name not in _failed_items) %}
       {% for _role in _item.roles.keys() %}
-      - role: "{{ _role }}"
+      - role: {{ _role | to_json }}
         workflows:
-          - "{{ _item.new_name | default(_item.name) }}"
-        lookup_organization: {{ _item.organization.name | default(_item.organization) | default(omit) | to_json }}
-        teams: {{ _item.roles[_role].teams | default(omit) }}
-        users: {{ _item.roles[_role].users | default(omit) }}
+          - {{ (_item.new_name | default(_item.name)) | to_json }}
+        lookup_organization: {{ (_item.organization.name | default(_item.organization) | default('')) | to_json }}
+        teams: {{ _item.roles[_role].teams | default([]) | to_json }}
+        users: {{ _item.roles[_role].users | default([]) | to_json }}
       {% endfor %}
       {% endif %}
       {% endfor %}

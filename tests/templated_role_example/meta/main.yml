@@ -37,7 +37,7 @@ galaxy_info:
     - "***************s"
 
 collections:
-  - ansible.controller
+  - ansible.platform
 
 dependencies:
   - role: global_vars

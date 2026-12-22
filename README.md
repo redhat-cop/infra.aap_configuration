@@ -28,10 +28,8 @@ The supported collections that contains the modules are required for this collec
 ---
 collections:
   - name: ansible.platform
+    version: ">=2026.12.0,<2027.0.0"
   - name: ansible.hub
-  - name: ansible.controller
-    version: ">=4.6.0"
-  - name: ansible.eda
   - name: infra.aap_configuration
 ...
 ```
@@ -40,10 +38,8 @@ collections:
 
 |                                      Collection Name                                |            Purpose            |
 |:-----------------------------------------------------------------------------------:|:-----------------------------:|
-| [ansible.platform repo](https://github.com/ansible/ansible.platform)                | gateway/platform modules      |
+| [ansible.platform repo](https://github.com/ansible/ansible.platform)                | Platform gateway, Automation controller and EDA modules |
 | [ansible.hub repo](https://github.com/ansible-collections/ansible_hub)              | Automation hub modules        |
-| [ansible.controller repo](https://github.com/ansible/awx/tree/devel/awx_collection) | Automation controller modules |
-| [ansible.eda repo](https://github.com/ansible/event-driven-ansible)                 | Event Driven Ansible modules  |
 
 ## Links to other Validated Configuration Collections for Ansible Automation Platform
 
@@ -100,7 +96,7 @@ ansible-playbook infra.aap_configuration.configure_aap.yml
 ```
 
 **Troubleshooting "couldn't resolve module/action":**
-This error usually means the required Ansible collection (e.g., `infra.aap_configuration` or a dependency like ansible.controller) is:
+This error usually means the required Ansible collection (e.g., `infra.aap_configuration` or a dependency like ansible.platform) is:
 
 * Not installed.
 * Incorrectly named in the playbook.
@@ -143,6 +139,10 @@ AAP token module would be invoked with this code:
 ```
 
 ### Error Handling
+
+> **Note:** The `ansible.platform` modules do not run asynchronously: they ignore `async`/`poll` and return the final result immediately.
+> Roles that call them process their objects one at a time and skip the wait step described below. Roles that call `ansible.hub` modules still run asynchronously.
+> This is tracked in [AAP-105699](https://redhat.atlassian.net/browse/AAP-105699) and should be resolved once `ansible.platform` implements async execution.
 
 Many of the roles in this collection use asynchronous tasks to perform their
 actions. By default the first failed asynchronous task will cause the playbook to
@@ -256,7 +256,7 @@ The input data can be organized in a very flexible way, letting the user use any
 ### Controller Export
 
 The awx command line can export json that is compatible with this collection.
-In addition there is an ansible.controller export module that use the awx command line to export.
+In addition there is an ansible.platform export module that exports Controller and Gateway resources.
 [More details can be found here](https://github.com/redhat-cop/infra.aap_configuration/blob/devel/docs/EXPORT_README.md)
 
 ### Template Example

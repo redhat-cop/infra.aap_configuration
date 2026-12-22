@@ -5,7 +5,7 @@
   no_log: "{{ controller_configuration_instance_groups_secure_logging }}"
   block:
     - name: Managing Controller Instance Groups
-      ansible.controller.instance_group:
+      ansible.platform.instance_group:
         name: "{{ __controller_instance_group_item.name | mandatory }}"
         new_name: "{{ __controller_instance_group_item.new_name | default(omit, true) }}"
         credential: "{{ __controller_instance_group_item.credential | default(('' if controller_configuration_instance_groups_enforce_defaults else omit), true) }}"
@@ -20,12 +20,12 @@
         state: "{{ __controller_instance_group_item.state | default(platform_state | default('present')) }}"
 
         # Role Standard Options
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ controller_instance_groups }}"
       loop_control:
         loop_var: __controller_instance_group_item
@@ -35,7 +35,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __instance_groups_job_async
-      changed_when: (__instance_groups_job_async.changed if ansible_check_mode else false)
+      changed_when: (__instance_groups_job_async.changed if (ansible_check_mode or __instance_groups_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__controller_instance_group_item.state | default(platform_state) | default('present')] }}"
 
@@ -91,11 +91,11 @@
       {% for _item in _item_list %}
       {% if (_item.roles is defined) and ((_item.state | default(platform_state | default('present'))) != 'absent') and (_item.name not in _failed_items) %}
       {% for _role in _item.roles.keys() %}
-      - role: "{{ _role }}"
+      - role: {{ _role | to_json }}
         instance_groups:
-          - "{{ _item.new_name | default(_item.name) }}"
-        teams: {{ _item.roles[_role].teams | default(omit) }}
-        users: {{ _item.roles[_role].users | default(omit) }}
+          - {{ (_item.new_name | default(_item.name)) | to_json }}
+        teams: {{ _item.roles[_role].teams | default([]) | to_json }}
+        users: {{ _item.roles[_role].users | default([]) | to_json }}
       {% endfor %}
       {% endif %}
       {% endfor %}

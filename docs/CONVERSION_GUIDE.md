@@ -26,12 +26,10 @@ This collection requires other collections to be used. These collections mainly 
 
 These collections are
 
-- [ansible.eda](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/eda/) or [upstream](https://galaxy.ansible.com/ui/repo/published/ansible/eda/)
 - [ansible.hub](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/hub/) or [upstream](https://galaxy.ansible.com/ui/repo/published/ansible/hub/)
-- [ansible.controller](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/controller/)
-- [ansible.platform(Gateway collection)](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/platform/)
+- [ansible.platform(Gateway, Controller and EDA modules)](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/platform/)
 
-These collections are required for this collection to work. While ansible.controller and ansible.platform are only available from [https://console.redhat.com/](https://console.redhat.com/).
+These collections are required for this collection to work. While ansible.platform is only available from [https://console.redhat.com/](https://console.redhat.com/).
 
 ## Connection and Global Variables
 

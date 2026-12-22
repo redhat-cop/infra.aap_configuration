@@ -2,11 +2,11 @@
 
 ## REQUIREMENTS
 
-The ANSIBLE.CONTROLLER (ensure the version works with your controller version) collections MUST be installed in order for this collection to work. It is recommended they be invoked in the playbook in the following way.
+The ANSIBLE.PLATFORM collection MUST be installed in order for this collection to work. It is recommended they be invoked in the playbook in the following way.
 
 ## Using this collection
 
-The ansible.controller collection must be invoked in the playbook in order for ansible to pick up the correct modules to use.
+The ansible.platform collection must be invoked in the playbook in order for ansible to pick up the correct modules to use.
 
 Otherwise it will look for the modules only in your base installation. If there are errors complaining about "couldn't resolve module/action" this is the most likely cause.
 
@@ -48,7 +48,7 @@ The Following Variables need to be changed:
 |`tower_notifications`|`controller_notifications`|
 |`tower_organizations`|`controller_organizations`|
 |`tower_projects`|`controller_projects`|
-|`tower_rbac`|`controller_roles`|
+|`tower_rbac`|`controller_role_definitions`, `controller_role_user_assignments` and `controller_role_team_assignments`|
 |`tower_schedules`|`controller_schedules`|
 |`tower_settings`|`controller_settings`|
 |`tower_teams`|`controller_teams`|

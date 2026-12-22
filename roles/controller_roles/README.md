@@ -2,11 +2,16 @@
 
 ## Description
 
-An Ansible Role to create/update/remove RBAC Entries on Ansible Controller.
+An Ansible Role to create/update/remove RBAC Entries on Ansible Controller using the legacy `controller_roles` data structure.
+
+`ansible.platform` has no equivalent of the legacy `ansible.controller.role` module, so this role converts each entry into
+role assignments made with `ansible.platform.role_user_assignment` and `ansible.platform.role_team_assignment`.
+Each legacy role name is mapped to a managed role definition (see [Role](#role)).
+For new configuration, consider using the `controller_role_user_assignments` and `controller_role_team_assignments` roles directly.
 
 ## Requirements
 
-ansible-galaxy collection install -r tests/collections/requirements.yml to be installed
+The `ansible.platform` collection.
 
 ## Variables
 
@@ -25,19 +30,21 @@ ansible-galaxy collection install -r tests/collections/requirements.yml to be in
 
 ### Enforcing defaults
 
-The following Variables complement each other.
-If Both variables are not set, enforcing default values is not done.
-Enabling these variables enforce default values on options that are optional in the controller API.
-This should be enabled to enforce configuration and prevent configuration drift. It is recommended to be enabled, however it is not enforced by default.
+Role assignments have no optional fields, so `controller_configuration_role_enforce_defaults` has no effect on this role. It is kept for compatibility.
 
-Enabling this will enforce configuration without specifying every option in the configuration files.
-
-'controller_configuration_role_enforce_defaults' defaults to the value of 'aap_configuration_enforce_defaults' if it is not explicitly called. This allows for enforced defaults to be toggled for the entire suite of controller configuration roles with a single variable, or for the user to selectively use it.
+### Role Definition Mapping
 
 |Variable Name|Default Value|Required|Description|
 |:---:|:---:|:---:|:---:|
-|`controller_configuration_role_enforce_defaults`|`false`|no|Whether or not to enforce default option values on only the applications role|
-|`aap_configuration_enforce_defaults`|`false`|no|This variable enables enforced default values as well, but is shared across multiple roles, see above.|
+|`controller_configuration_role_definition_map`|`{}`|no|Additions to or overrides of the built-in legacy role name to role definition mapping, keyed by assignment object type and then legacy role name.|
+
+For example, to map the legacy `read` role on inventories to a custom role definition named `Inventory Read`:
+
+```yaml
+controller_configuration_role_definition_map:
+  awx.inventory:
+    read: Inventory Read
+```
 
 ### Secure Logging Variables
 
@@ -92,33 +99,52 @@ This also speeds up the overall role.
 |`credentials`|""|no|list|The credentials the role applies against|
 |`organization`|""|no|str|The organization the role applies against|
 |`organizations`|""|no|list|The organizations the role applies against|
-|`lookup_organization`|""|no|str|Organization the inventories, job templates, projects, or workflows the items exists in. Used to help lookup the object, for organization roles see organization. If not provided, will lookup by name only, which does not work with duplicates.|
+|`lookup_organization`|""|no|str|Organization the target teams, inventories, credentials, job templates, projects, or workflows exist in. Used to help lookup the object, for organization roles see organization. If not provided, will lookup by name only, which does not work with duplicates.|
 |`project`|""|no|str|The project the role applies against|
 |`projects`|""|no|list|The project the role applies against|
+|`instance_group`|""|no|str|The instance group the role applies against|
 |`instance_groups`|""|no|list|The instance groups the role applies against|
 |`state`|`present`|no|str|Desired state of the resource.|
 |`register`|""|no|str|Variable to set based on the result of the object creation/modification|
 
 #### Role
 
-`role` must be one of the following (or roles must contain a list made up from the following):
+Each entry is expanded into one role assignment per user or team, role and target object.
+`role` (or each item of `roles`) is either a legacy role name from the table below, or the name of a role definition, which is passed through unchanged.
+A legacy role name that has no role definition for the target object type (for example `read` on anything other than an organization) is skipped, and the skipped entries are listed in a debug message before any change is made. To apply it, use a role definition name or add it to `controller_configuration_role_definition_map`.
 
-- `admin`
-- `read`
-- `member`
-- `execute`
-- `adhoc`
-- `update`
-- `use`
-- `approval`
-- `auditor`
-- `project_admin`
-- `inventory_admin`
-- `credential_admin`
-- `workflow_admin`
-- `notification_admin`
-- `job_template_admin`
-- `execution_environment_admin`
+|Target|Legacy role|Role definition|
+|:---|:---|:---|
+|`organization`, `organizations`|`admin`|Organization Admin|
+||`member`|Organization Member|
+||`auditor`, `read`|Organization Audit|
+||`execute`|Organization Execute|
+||`approval`, `approve`|Organization Approval|
+||`project_admin`|Organization Project Admin|
+||`inventory_admin`|Organization Inventory Admin|
+||`credential_admin`|Organization Credential Admin|
+||`workflow_admin`|Organization WorkflowJobTemplate Admin|
+||`notification_admin`|Organization NotificationTemplate Admin|
+||`job_template_admin`|Organization JobTemplate Admin|
+||`execution_environment_admin`|Organization ExecutionEnvironment Admin|
+|`target_team`, `target_teams`|`admin`|Team Admin|
+||`member`|Team Member|
+|`inventory`, `inventories`|`admin`|Inventory Admin|
+||`use`|Inventory Use|
+||`adhoc`|Inventory Adhoc|
+||`update`|Inventory Update|
+|`project`, `projects`|`admin`|Project Admin|
+||`use`|Project Use|
+||`update`|Project Update|
+|`credential`, `credentials`|`admin`|Credential Admin|
+||`use`|Credential Use|
+|`job_template`, `job_templates`|`admin`|JobTemplate Admin|
+||`execute`|JobTemplate Execute|
+|`workflow`, `workflows`|`admin`|WorkflowJobTemplate Admin|
+||`execute`|WorkflowJobTemplate Execute|
+||`approval`, `approve`|WorkflowJobTemplate Approve|
+|`instance_group`, `instance_groups`|`admin`|InstanceGroup Admin|
+||`use`|InstanceGroup Use|
 
 Note that the `roles` option takes precedence over the `role` option and simply allows to specify multiple roles for a user or team (or set of users or teams).
 

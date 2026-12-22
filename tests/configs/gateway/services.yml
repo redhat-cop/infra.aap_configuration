@@ -1,13 +1,13 @@
 ---
 services_secure_logging: false
-https_port_lookup: "{{ lookup('ansible.platform.gateway_api', 'http_ports', query_params={ 'is_api_port': true }, host=aap_hostname, username=aap_username, password=aap_password,
+https_port_lookup: "{{ lookup('ansible.platform.platform_api', 'http_ports', query_params={ 'is_api_port': true }, host=aap_hostname, username=aap_username, password=aap_password,
   verify_ssl=false, expect_one=true) }}"
-gateway_services_lookup: "{{ lookup('ansible.platform.gateway_api', 'services', query_params={ 'name': 'gateway api' }, host=aap_hostname, username=aap_username,
+gateway_services_lookup: "{{ lookup('ansible.platform.platform_api', 'services', query_params={ 'name': 'gateway api' }, host=aap_hostname, username=aap_username,
   password=aap_password, verify_ssl=false, expect_one=true) }}"
 service_node_name: Node gateway - {{ aap_hostname | urlsplit('hostname') }}
-gateway_service_node_lookup: "{{ lookup('ansible.platform.gateway_api', 'service_nodes', query_params={ 'name': service_node_name }, host=aap_hostname, username=aap_username,
+gateway_service_node_lookup: "{{ lookup('ansible.platform.platform_api', 'service_nodes', query_params={ 'name': service_node_name }, host=aap_hostname, username=aap_username,
   password=aap_password, verify_ssl=false, expect_one=true) }}"
-gateway_routes_lookup: "{{ lookup('ansible.platform.gateway_api', 'routes', query_params={ 'name': 'hub container registry' }, host=aap_hostname, username=aap_username,
+gateway_routes_lookup: "{{ lookup('ansible.platform.platform_api', 'routes', query_params={ 'name': 'hub container registry' }, host=aap_hostname, username=aap_username,
   password=aap_password, verify_ssl=false, expect_one=true) }}"
 
 http_ports:

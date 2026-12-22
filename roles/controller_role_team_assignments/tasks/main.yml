@@ -5,7 +5,7 @@
   no_log: "{{ controller_role_team_assignments_secure_logging }}"
   block:
     - name: Role Team Assignments | Configuration
-      ansible.controller.role_team_assignment:
+      ansible.platform.role_team_assignment:
         role_definition: "{{ __controller_role_team_assignments_item.role_definition | mandatory }}"
         object_id: "{{ __controller_role_team_assignments_item.object_id | default(omit, true)}}"
         object_ansible_id: "{{ __controller_role_team_assignments_item.object_ansible_id | default(omit, true)}}"
@@ -14,12 +14,12 @@
         state: "{{ __controller_role_team_assignments_item.state | default(platform_state | default(omit, true)) }}"
 
         # Role Standard Options
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ controller_role_team_assignments }}"
       loop_control:
         loop_var: __controller_role_team_assignments_item
@@ -28,7 +28,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __controller_role_team_assignments_job_async
-      changed_when: (__controller_role_team_assignments_job_async.changed if ansible_check_mode else false)
+      changed_when: (__controller_role_team_assignments_job_async.changed if (ansible_check_mode or __controller_role_team_assignments_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__controller_role_team_assignments_item.state | default(platform_state) | default('present')] }}"
 

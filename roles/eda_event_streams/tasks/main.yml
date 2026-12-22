@@ -6,7 +6,7 @@
   no_log: "{{ eda_configuration_event_streams_secure_logging }}"
   block:
     - name: Managing EDA Controller Event Streams
-      ansible.eda.event_stream:
+      ansible.platform.event_stream:
         name: "{{ __event_stream_item.name }}"
         new_name: "{{ __event_stream_item.new_name | default(omit) }}"
         credential_name: "{{ __event_stream_item.credential_name | default(omit) }}"
@@ -14,12 +14,12 @@
         headers: "{{ __event_stream_item.headers | default(omit) }}"
         forward_events: "{{ __event_stream_item.forward_events | default(omit) }}"
         state: "{{ __event_stream_item.state | default(platform_state | default('present')) }}"
-        controller_host: "{{ aap_hostname | default(omit, true) }}"
-        controller_username: "{{ aap_username | default(omit, true) }}"
-        controller_password: "{{ aap_password | default(omit, true) }}"
-        controller_token: "{{ aap_token | default(omit, true) }}"
-        request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-        validate_certs: "{{ aap_validate_certs | default(omit) }}"
+        gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+        gateway_username: "{{ aap_username | default(omit, true) }}"
+        gateway_password: "{{ aap_password | default(omit, true) }}"
+        gateway_token: "{{ aap_token | default(omit, true) }}"
+        gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+        gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
       loop: "{{ eda_event_streams }}"
       loop_control:
         loop_var: __event_stream_item
@@ -28,7 +28,7 @@
       async: "{{ ansible_check_mode | ternary(0, 1000) }}"
       poll: 0
       register: __event_streams_job_async
-      changed_when: (__event_streams_job_async.changed if ansible_check_mode else false)
+      changed_when: (__event_streams_job_async.changed if (ansible_check_mode or __event_streams_job_async.ansible_job_id is not defined) else false)
       vars:
         __operation: "{{ operation_translate[__event_stream_item.state | default(platform_state) | default('present')] }}"
 

@@ -1,0 +1,129 @@
+---
+# Legacy controller_roles target keys and the ansible.platform assignment object type each maps to.
+__controller_roles_target_types:
+  - keys: [target_team, target_teams]
+    type: teams
+    org_scoped: true
+  - keys: [organization, organizations]
+    type: organizations
+    org_scoped: false
+  - keys: [inventory, inventories]
+    type: awx.inventory
+    org_scoped: true
+  - keys: [project, projects]
+    type: awx.project
+    org_scoped: true
+  - keys: [credential, credentials]
+    type: awx.credential
+    org_scoped: true
+  - keys: [job_template, job_templates]
+    type: awx.jobtemplate
+    org_scoped: true
+  - keys: [workflow, workflows]
+    type: awx.workflowjobtemplate
+    org_scoped: true
+  - keys: [instance_group, instance_groups]
+    type: awx.instancegroup
+    org_scoped: false
+
+# Legacy role names accepted by ansible.controller.role. Any other role name is passed through as a role definition name.
+__controller_roles_legacy_roles:
+  - admin
+  - read
+  - member
+  - execute
+  - adhoc
+  - update
+  - use
+  - approval
+  - approve
+  - auditor
+  - project_admin
+  - inventory_admin
+  - credential_admin
+  - workflow_admin
+  - notification_admin
+  - job_template_admin
+  - execution_environment_admin
+
+# Legacy role name -> managed role definition, per assignment object type.
+__controller_roles_builtin_role_definition_map:
+  organizations:
+    admin: Organization Admin
+    member: Organization Member
+    auditor: Organization Audit
+    read: Organization Audit
+    execute: Organization Execute
+    approval: Organization Approval
+    approve: Organization Approval
+    project_admin: Organization Project Admin
+    inventory_admin: Organization Inventory Admin
+    credential_admin: Organization Credential Admin
+    workflow_admin: Organization WorkflowJobTemplate Admin
+    notification_admin: Organization NotificationTemplate Admin
+    job_template_admin: Organization JobTemplate Admin
+    execution_environment_admin: Organization ExecutionEnvironment Admin
+  teams:
+    admin: Team Admin
+    member: Team Member
+  awx.inventory:
+    admin: Inventory Admin
+    use: Inventory Use
+    adhoc: Inventory Adhoc
+    update: Inventory Update
+  awx.project:
+    admin: Project Admin
+    use: Project Use
+    update: Project Update
+  awx.credential:
+    admin: Credential Admin
+    use: Credential Use
+  awx.jobtemplate:
+    admin: JobTemplate Admin
+    execute: JobTemplate Execute
+  awx.workflowjobtemplate:
+    admin: WorkflowJobTemplate Admin
+    execute: WorkflowJobTemplate Execute
+    approval: WorkflowJobTemplate Approve
+    approve: WorkflowJobTemplate Approve
+  awx.instancegroup:
+    admin: InstanceGroup Admin
+    use: InstanceGroup Use
+
+__controller_roles_role_definition_map: "{{ __controller_roles_builtin_role_definition_map | combine(controller_configuration_role_definition_map | default({}, true), recursive=true) }}"
+
+# Expand each legacy entry into one assignment per principal, role and target object.
+__controller_roles_assignments: "{{ __controller_roles_assignments_yaml | from_yaml | default([], true) | list }}"
+__controller_roles_assignments_yaml: |
+  {% for _entry in controller_roles %}
+  {% set _roles = [_entry.roles if _entry.roles is defined else _entry.role | default([])] | flatten | select | list %}
+  {% set _users = [_entry.user | default([]), _entry.users | default([])] | flatten | select | list %}
+  {% set _teams = [_entry.team | default([]), _entry.teams | default([])] | flatten | select | list %}
+  {% set _state = _entry.state | default(platform_state | default('present')) %}
+  {% set _lookup_org = _entry.lookup_organization.name | default(_entry.lookup_organization) | default('', true) %}
+  {% for _target in __controller_roles_target_types %}
+  {% set _objects = _entry | dict2items | selectattr('key', 'in', _target['keys']) | map(attribute='value') | flatten | select | list %}
+  {% for _object in _objects %}
+  {% set _object_name = _object.name | default(_object) %}
+  {% for _role in _roles %}
+  {% set _type_map = __controller_roles_role_definition_map[_target.type] | default({}) %}
+  {% if _role in _type_map %}
+  {% set _definition = _type_map[_role] %}
+  {% set _skip_reason = '' %}
+  {% elif _role in __controller_roles_legacy_roles %}
+  {% set _definition = '' %}
+  {% set _skip_reason = "Legacy role '" ~ _role ~ "' has no role definition for " ~ _target.type ~ " '" ~ _object_name ~ "'. Skipping it; use a role definition name or set controller_configuration_role_definition_map." %}
+  {% else %}
+  {% set _definition = _role %}
+  {% set _skip_reason = '' %}
+  {% endif %}
+  {% for _principal_type, _principals in [['user', _users], ['team', _teams]] %}
+  {% for _principal in _principals %}
+  - {{ {'principal_type': _principal_type, 'principal': _principal, 'role': _role, 'role_definition': _definition, 'object_type': _target.type, 'object_name': _object_name, 'organization': (_lookup_org if _target.org_scoped else ''), 'state': _state, 'skip_reason': _skip_reason} | to_json }}
+  {% endfor %}
+  {% endfor %}
+  {% endfor %}
+  {% endfor %}
+  {% endfor %}
+  {% endfor %}
+...

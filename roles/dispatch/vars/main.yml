@@ -6,8 +6,12 @@ aap_configuration_all_vars:
   - gateway_settings
   - aap_organizations
   - aap_applications
+  - gateway_ca_certificates
+  - gateway_feature_flags
   - gateway_http_ports
+  - gateway_service_types
   - gateway_service_clusters
+  - gateway_ui_plugin_routes
   - gateway_service_keys
   - gateway_service_nodes
   - gateway_services

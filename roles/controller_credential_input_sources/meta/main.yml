@@ -42,7 +42,7 @@ galaxy_info:
     - credentialinputsources
 
 collections:
-  - ansible.controller
+  - ansible.platform
 
 dependencies:
   # List your role dependencies here, one per line. Be sure to remove the '[]' above,

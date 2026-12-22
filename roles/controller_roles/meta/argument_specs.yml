@@ -1,7 +1,7 @@
 ---
 argument_specs:
   main:
-    short_description: An Ansible Role to create roles on Ansible Controller.
+    short_description: An Ansible Role to assign legacy Controller roles through ansible.platform role assignments.
     options:
       controller_roles:
         description: Data structure describing your roles
@@ -87,11 +87,24 @@ argument_specs:
 #            type: list
 #            elements: str
 #            description: The project the role applies against
+#          instance_groups:
+#            required: false
+#            type: list
+#            elements: str
+#            description: The instance groups the role applies against
 #          state:
-#            default: "{{ controller_state | default('present') }}"
+#            default: "{{ platform_state | default('present') }}"
 #            required: false
 #            type: str
 #            description: Desired state of the resource.
+
+      controller_configuration_role_definition_map:
+        default: {}
+        required: false
+        type: dict
+        description:
+          - Additions to or overrides of the built-in mapping from legacy role names to role definition names.
+          - Keyed by assignment object type (C(organizations), C(teams), C(awx.inventory), C(awx.project), C(awx.credential), C(awx.jobtemplate), C(awx.workflowjobtemplate), C(awx.instancegroup)), then by legacy role name.
 
       # Async variables
       controller_configuration_role_async_retries:

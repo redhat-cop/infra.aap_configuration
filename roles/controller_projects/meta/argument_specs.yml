@@ -90,10 +90,6 @@ argument_specs:
 #            required: false
 #            type: int
 #            description: The amount of time (in seconds) to run before the SCM Update is canceled. A value of 0 means no timeout.
-#          custom_virtualenv:
-#            required: false
-#            type: str
-#            description: Local absolute file path containing a custom Python virtualenv to use.
 #          notification_templates_started:
 #            required: false
 #            type: list

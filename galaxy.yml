@@ -30,8 +30,6 @@ tags:
   - automation_platform
   - infrastructure
 dependencies:
-  "ansible.platform": ">=2.5.0"
+  "ansible.platform": ">=2026.12.0,<2027.0.0"
   "ansible.hub": ">=1.0.0"
-  "ansible.controller": ">=4.6.0"
-  "ansible.eda": ">=2.5.0"
 ...

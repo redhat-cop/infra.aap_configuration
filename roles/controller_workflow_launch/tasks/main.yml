@@ -1,7 +1,7 @@
 ---
 # Launch Controller Workflow
 - name: Launch a Controller Workflow
-  ansible.controller.workflow_launch:
+  ansible.platform.workflow_launch:
     name: "{{ __workflow_launch_item.name | mandatory }}"
     organization: "{{ __workflow_launch_item.organization | default(omit, true) }}"
     inventory: "{{ __workflow_launch_item.inventory | default(omit, true) }}"
@@ -13,12 +13,12 @@
     timeout: "{{ __workflow_launch_item.timeout | default(omit, true) }}"
 
     # Role Standard Options
-    controller_username: "{{ aap_username | default(omit, true) }}"
-    controller_password: "{{ aap_password | default(omit, true) }}"
-    controller_oauthtoken: "{{ aap_token | default(omit, true) }}"
-    request_timeout: "{{ aap_request_timeout | default(10, true) }}"
-    controller_host: "{{ aap_hostname | default(omit, true) }}"
-    validate_certs: "{{ aap_validate_certs | default(omit) }}"
+    gateway_username: "{{ aap_username | default(omit, true) }}"
+    gateway_password: "{{ aap_password | default(omit, true) }}"
+    gateway_token: "{{ aap_token | default(omit, true) }}"
+    gateway_request_timeout: "{{ aap_request_timeout | default(10, true) }}"
+    gateway_hostname: "{{ aap_hostname | default(omit, true) }}"
+    gateway_validate_certs: "{{ aap_validate_certs | default(omit) }}"
   loop: "{{ controller_workflow_launch_jobs }}"
   loop_control:
     loop_var: __workflow_launch_item
