@@ -1,0 +1,5 @@
+---
+minor_changes:
+  - eda_rulebook_activations - Add the ``restart_on_change`` option for each rulebook activation, and the ``eda_configuration_rulebook_activations_restart_on_change`` role default. When true, a running activation whose definition differs is restarted to apply it. An activation whose definition is unchanged is not restarted (https://github.com/redhat-cop/infra.aap_configuration/issues/1146).
+  - eda_rulebook_activations - Add the ``wait`` option for each rulebook activation, passed to ``ansible.eda.rulebook_activation``.
+...

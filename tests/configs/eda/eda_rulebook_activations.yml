@@ -11,5 +11,6 @@ eda_rulebook_activations:
       provider: github-local
       repo_url: https://github.com/ansible/ansible-rulebook.git
     enabled: true
+    restart_on_change: true
     state: present
 ...
