@@ -4,6 +4,8 @@
 # You shouldn't need to define them again and again but they should be defined
 # ah_username: "{{ inventory_hostname }}"
 # ah_oauthtoken: ""
+# Preserve hub_token compatibility while using the shared AAP token by default.
+hub_token: "{{ aap_token | default('') }}"
 # aap_validate_certs: false
 
 # These are the default variables specific to the collection role
