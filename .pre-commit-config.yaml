@@ -12,7 +12,7 @@ repos:
       - id: markdownlint-cli2
 
   - repo: https://github.com/psf/black
-    rev: 26.10.1
+    rev: 26.12.0
     hooks:
       - id: black
         name: black
@@ -29,7 +29,7 @@ repos:
         types: [python]
 
   - repo: https://github.com/djdanielsson/ansible-content-prek-actions
-    rev: v26.11.2
+    rev: v26.11.4
     hooks:
       - id: ansible-lint
       - id: changelog
