@@ -126,11 +126,11 @@ File name: `data/services.yml`
 ```yaml
 ---
 platform_state: absent
-gateway_service_clusters:
-- name: Controller API
-- name: Hub API
-- name: EDA API
-- name: Gateway API
+gateway_services:
+  - name: Controller API
+  - name: Hub API
+  - name: EDA API
+  - name: Gateway API
 ```
 
 ## License
