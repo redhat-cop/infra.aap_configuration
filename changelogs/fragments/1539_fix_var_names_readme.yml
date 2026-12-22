@@ -1,0 +1,5 @@
+---
+bugfixes:
+  - "Some roles - Correct the documented secure logging variable names to match the variables used by each role."
+  - "`gateway_services` role - Correct the YAML example to use `gateway_services` instead of `gateway_service_clusters`."
+...
