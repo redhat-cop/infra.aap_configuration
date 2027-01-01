@@ -4,6 +4,18 @@ infra.aap\_configuration Release Notes
 
 .. contents:: Topics
 
+v4.13.1
+=======
+
+Bugfixes
+--------
+
+- Some roles - Correct the documented secure logging variable names to match the variables used by each role.
+- `gateway_services` role - Correct the YAML example to use `gateway_services` instead of `gateway_service_clusters`.
+- controller_credentials and other async roles - Loop the ``collect_async_status`` wait tasks over result indexes and rebuild the original loop item in task ``vars`` instead of looping over the item itself. On ansible-core 2.18, ``no_log`` on a looped ``include_role``/``include_tasks`` does not censor the loop item in the ``runner_item_on_ok`` ``event_data.res`` field, so credential inputs could appear in Automation Controller job-event logs even with secure logging enabled. The same index-loop pattern is applied to the other looped includes whose loop items are configuration entries. ansible-core 2.19 already censors these events (https://github.com/redhat-cop/infra.aap_configuration/issues/1529).
+- fixing the documented async timeout variable for the `hub_ee_registry_sync` role to `hub_configuration_ee_registry_sync_async_timeout`
+- fixing the documented default value of `aap_configuration_loop_delay` for the `hub_ee_registry_sync` role to `0`
+
 v4.13.0
 =======
 
